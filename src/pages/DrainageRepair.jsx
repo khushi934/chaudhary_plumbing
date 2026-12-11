@@ -5,18 +5,18 @@ import { BUSINESS } from '../data/business';
 
 export default function DrainageRepair() {
   useEffect(() => {
-    document.title = `Drainage Repair in Bhiwadi, Rajasthan | ${BUSINESS.name}`;
+    document.title = `Drainage Repair in Basti, Uttar Pradesh | ${BUSINESS.name}`;
 
     let canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', 'https://www.chaudharyplumbingworks.tech/drainage-repair-bhiwadi');
+    if (canonical) canonical.setAttribute('href', 'https://www.chaudharyplumbingworks.tech/drainage-repair-basti');
 
     let desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', `Expert drainage repair and blocked drain services in Bhiwadi, Rajasthan by ${BUSINESS.name}. We clear blocked drains, fix drainage pipes & restore water flow. Call ${BUSINESS.phone}.`);
+    if (desc) desc.setAttribute('content', `Expert drainage repair and blocked drain services in Basti, Uttar Pradesh by ${BUSINESS.name}. We clear blocked drains, fix drainage pipes & restore water flow. Call ${BUSINESS.phone}.`);
 
     let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', `Drainage Repair in Bhiwadi | ${BUSINESS.name}`);
+    if (ogTitle) ogTitle.setAttribute('content', `Drainage Repair in Basti | ${BUSINESS.name}`);
     let ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute('content', 'https://www.chaudharyplumbingworks.tech/drainage-repair-bhiwadi');
+    if (ogUrl) ogUrl.setAttribute('content', 'https://www.chaudharyplumbingworks.tech/drainage-repair-basti');
 
     const script = document.createElement('script');
     script.type = 'application/ld+json';
@@ -24,14 +24,14 @@ export default function DrainageRepair() {
     script.textContent = JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Service",
-      "name": "Drainage Repair in Bhiwadi",
+      "name": "Drainage Repair in Basti",
       "provider": {
         "@type": "Plumber",
         "name": "Chaudhary Plumbing Works",
         "telephone": BUSINESS.phone,
-        "address": { "@type": "PostalAddress", "addressLocality": "Bhiwadi", "addressRegion": "Rajasthan", "addressCountry": "IN" }
+        "address": { "@type": "PostalAddress", "addressLocality": "Basti", "addressRegion": "Uttar Pradesh", "addressCountry": "IN" }
       },
-      "areaServed": { "@type": "City", "name": "Bhiwadi" },
+      "areaServed": { "@type": "City", "name": "Basti" },
       "description": "Drainage repair and blocked drain clearing services in Bhiwadi, Rajasthan. We fix blocked kitchen drains, bathroom drains, and main drainage line issues."
     });
     const old = document.getElementById('service-schema');
@@ -40,7 +40,7 @@ export default function DrainageRepair() {
     return () => { const s = document.getElementById('service-schema'); if (s) s.remove(); };
   }, []);
 
-  const whatsappUrl = `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent('Hello, I need drainage repair in Bhiwadi.')}`;
+  const whatsappUrl = `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent('Hello, I need drainage repair in Basti, Uttar Pradesh, India.')}`;
 
   const problems = [
     { icon: <Droplets className="w-6 h-6 text-blue-500" />, title: 'Blocked Kitchen Drain', desc: 'Clearing grease, food debris and blockages from kitchen sink drains quickly.' },
@@ -63,10 +63,10 @@ export default function DrainageRepair() {
             <span className="text-gray-300">Drainage Repair</span>
           </nav>
           <h1 className="text-3xl md:text-5xl font-bold mb-4">
-            Drainage Repair in Bhiwadi, Rajasthan
+            Drainage Repair in Basti, Uttar Pradesh, India
           </h1>
           <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-            Blocked drain? Slow drainage? Chaudhary Plumbing Works provides fast drainage repair and drain clearing services in Bhiwadi.
+            Blocked drain? Slow drainage? Chaudhary Plumbing Works provides fast drainage repair and drain clearing services in Basti.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
             <a href={`tel:${BUSINESS.phone}`} className="inline-flex justify-center items-center gap-2 rounded-lg bg-white text-brand-navy font-bold px-8 py-3 text-lg hover:bg-gray-100 transition-all">
@@ -82,11 +82,11 @@ export default function DrainageRepair() {
       <div className="max-w-5xl mx-auto px-4 py-12 md:py-20">
         <section className="mb-12">
           <h2 className="text-2xl md:text-3xl font-bold text-brand-navy mb-4">
-            Drainage Repair &amp; Blocked Drain Service in Bhiwadi
+            Drainage Repair &amp; Blocked Drain Service in Basti
           </h2>
           <p className="text-lg text-gray-700 leading-relaxed mb-4">
             A blocked or slow drain can quickly escalate from a minor inconvenience to a serious problem.
-            Chaudhary Plumbing Works provides reliable drainage repair services across Bhiwadi, Rajasthan including
+            Chaudhary Plumbing Works provides reliable drainage repair services across Basti, Uttar Pradesh, India including
             UIT Sector 3, Chopanki, Tapukara, and Khushkhera. We diagnose the root cause and provide lasting solutions.
           </p>
           <p className="text-lg text-gray-700 leading-relaxed">
@@ -111,12 +111,12 @@ export default function DrainageRepair() {
           <h2 className="text-2xl md:text-3xl font-bold mb-6">Why Choose Chaudhary Plumbing Works?</h2>
           <ul className="space-y-4">
             {[
-              'Experienced drainage specialist in Bhiwadi, Rajasthan',
+              'Experienced drainage specialist in Basti, Uttar Pradesh, India',
               'Fast response for blocked drain emergencies',
               'Complete drain inspection and root cause diagnosis',
               'Quality pipe repair for lasting results',
               'Fair and transparent pricing',
-              'Serving all areas of Bhiwadi and surrounding localities',
+              'Serving all areas of Basti and surrounding localities',
             ].map((item, i) => (
               <li key={i} className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-green-400 flex-shrink-0 mt-1" />
@@ -127,8 +127,8 @@ export default function DrainageRepair() {
         </section>
 
         <section className="text-center mb-12">
-          <h2 className="text-2xl font-bold text-brand-navy mb-3">Blocked Drain in Bhiwadi? We Can Help!</h2>
-          <p className="text-gray-600 mb-6 text-lg">Don't wait for the problem to worsen. Contact us now for fast drainage repair in Bhiwadi.</p>
+          <h2 className="text-2xl font-bold text-brand-navy mb-3">Blocked Drain in Basti? We Can Help!</h2>
+          <p className="text-gray-600 mb-6 text-lg">Don't wait for the problem to worsen. Contact us now for fast drainage repair in Basti.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={`tel:${BUSINESS.phone}`} className="inline-flex justify-center items-center gap-2 rounded-lg bg-brand-navy text-white font-bold px-8 py-4 text-lg hover:bg-opacity-90 transition-all">
               <Phone className="w-5 h-5" /> Call {BUSINESS.phone}
@@ -141,7 +141,7 @@ export default function DrainageRepair() {
 
         <p className="text-gray-500 text-center">
           Need another plumbing service?{' '}
-          <Link to="/services" className="underline text-brand-navy font-semibold">View all plumbing services in Bhiwadi</Link>.
+          <Link to="/services" className="underline text-brand-navy font-semibold">View all plumbing services in Basti</Link>.
         </p>
       </div>
     </main>

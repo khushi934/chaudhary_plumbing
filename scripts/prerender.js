@@ -15,13 +15,13 @@ const ROUTES = [
   '/services',
   '/portfolio',
   '/contact',
-  '/pipe-leakage-repair-bhiwadi',
-  '/bathroom-plumbing-bhiwadi',
-  '/tap-repair-bhiwadi',
-  '/drainage-repair-bhiwadi',
-  '/water-tank-plumbing-bhiwadi',
-  '/sanitary-fitting-bhiwadi',
-  '/general-plumbing-maintenance-bhiwadi',
+  '/pipe-leakage-repair-basti',
+  '/bathroom-plumbing-basti',
+  '/tap-repair-basti',
+  '/drainage-repair-basti',
+  '/water-tank-plumbing-basti',
+  '/sanitary-fitting-basti',
+  '/general-plumbing-maintenance-basti',
 ];
 
 const MIME_TYPES = {

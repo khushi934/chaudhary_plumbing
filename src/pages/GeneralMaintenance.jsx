@@ -5,18 +5,18 @@ import { BUSINESS } from '../data/business';
 
 export default function GeneralMaintenance() {
   useEffect(() => {
-    document.title = `General Plumbing Maintenance in Bhiwadi, Rajasthan | ${BUSINESS.name}`;
+    document.title = `General Plumbing Maintenance in Basti, Uttar Pradesh | ${BUSINESS.name}`;
 
     let canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', 'https://www.chaudharyplumbingworks.tech/general-plumbing-maintenance-bhiwadi');
+    if (canonical) canonical.setAttribute('href', 'https://www.chaudharyplumbingworks.tech/general-plumbing-maintenance-basti');
 
     let desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', `Routine plumbing maintenance services in Bhiwadi, Rajasthan by ${BUSINESS.name}. Regular inspections, preventive repairs, plumbing check-ups to avoid costly breakdowns. Call ${BUSINESS.phone}.`);
+    if (desc) desc.setAttribute('content', `Routine plumbing maintenance services in Basti, Uttar Pradesh by ${BUSINESS.name}. Regular inspections, preventive repairs, plumbing check-ups to avoid costly breakdowns. Call ${BUSINESS.phone}.`);
 
     let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', `General Plumbing Maintenance in Bhiwadi | ${BUSINESS.name}`);
+    if (ogTitle) ogTitle.setAttribute('content', `General Plumbing Maintenance in Basti | ${BUSINESS.name}`);
     let ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute('content', 'https://www.chaudharyplumbingworks.tech/general-plumbing-maintenance-bhiwadi');
+    if (ogUrl) ogUrl.setAttribute('content', 'https://www.chaudharyplumbingworks.tech/general-plumbing-maintenance-basti');
 
     const script = document.createElement('script');
     script.type = 'application/ld+json';
@@ -24,15 +24,15 @@ export default function GeneralMaintenance() {
     script.textContent = JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Service",
-      "name": "General Plumbing Maintenance in Bhiwadi",
+      "name": "General Plumbing Maintenance in Basti",
       "provider": {
         "@type": "Plumber",
         "name": "Chaudhary Plumbing Works",
         "telephone": BUSINESS.phone,
-        "address": { "@type": "PostalAddress", "addressLocality": "Bhiwadi", "addressRegion": "Rajasthan", "addressCountry": "IN" }
+        "address": { "@type": "PostalAddress", "addressLocality": "Basti", "addressRegion": "Uttar Pradesh", "addressCountry": "IN" }
       },
-      "areaServed": { "@type": "City", "name": "Bhiwadi" },
-      "description": "General plumbing maintenance and inspection services in Bhiwadi, Rajasthan. Preventive check-ups to identify leaks, worn fittings and plumbing issues before they become expensive."
+      "areaServed": { "@type": "City", "name": "Basti" },
+      "description": "General plumbing maintenance and inspection services in Basti, Uttar Pradesh. Preventive check-ups to identify leaks, worn fittings and plumbing issues before they become expensive."
     });
     const old = document.getElementById('service-schema');
     if (old) old.remove();
@@ -40,7 +40,7 @@ export default function GeneralMaintenance() {
     return () => { const s = document.getElementById('service-schema'); if (s) s.remove(); };
   }, []);
 
-  const whatsappUrl = `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent('Hello, I need general plumbing maintenance in Bhiwadi.')}`;
+  const whatsappUrl = `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent('Hello, I need general plumbing maintenance in Basti, Uttar Pradesh, India.')}`;
 
   const services = [
     { icon: <ShieldCheck className="w-6 h-6 text-green-600" />, title: 'Full Plumbing Inspection', desc: 'A thorough check of all water supply pipes, joints, valves, and fixtures in your home or property.' },
@@ -48,7 +48,7 @@ export default function GeneralMaintenance() {
     { icon: <Settings className="w-6 h-6 text-blue-500" />, title: 'Valve Servicing', desc: 'Checking and servicing all stop cocks, ball valves, and isolation valves to ensure they work properly.' },
     { icon: <Wrench className="w-6 h-6 text-orange-500" />, title: 'Pipe Condition Check', desc: 'Inspecting exposed pipes for corrosion, joint wear, and early signs of leakage or failure.' },
     { icon: <ShieldCheck className="w-6 h-6 text-purple-500" />, title: 'Post-Construction Checks', desc: 'Full plumbing inspection for newly constructed homes to verify all fittings are correct and watertight.' },
-    { icon: <Settings className="w-6 h-6 text-cyan-500" />, title: 'Annual Maintenance Contract', desc: 'Scheduled periodic plumbing maintenance for homes and commercial properties across Bhiwadi.' },
+    { icon: <Settings className="w-6 h-6 text-cyan-500" />, title: 'Annual Maintenance Contract', desc: 'Scheduled periodic plumbing maintenance for homes and commercial properties across Basti.' },
   ];
 
   return (
@@ -63,10 +63,10 @@ export default function GeneralMaintenance() {
             <span className="text-gray-300">General Maintenance</span>
           </nav>
           <h1 className="text-3xl md:text-5xl font-bold mb-4">
-            General Plumbing Maintenance in Bhiwadi, Rajasthan
+            General Plumbing Maintenance in Basti, Uttar Pradesh, India
           </h1>
           <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-            Regular plumbing maintenance and inspections in Bhiwadi — prevent costly breakdowns before they happen.
+            Regular plumbing maintenance and inspections in Basti — prevent costly breakdowns before they happen.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
             <a href={`tel:${BUSINESS.phone}`} className="inline-flex justify-center items-center gap-2 rounded-lg bg-white text-brand-navy font-bold px-8 py-3 text-lg hover:bg-gray-100 transition-all">
@@ -82,16 +82,15 @@ export default function GeneralMaintenance() {
       <div className="max-w-5xl mx-auto px-4 py-12 md:py-20">
         <section className="mb-12">
           <h2 className="text-2xl md:text-3xl font-bold text-brand-navy mb-4">
-            Routine Plumbing Maintenance in Bhiwadi
+            Routine Plumbing Maintenance in Basti
           </h2>
           <p className="text-lg text-gray-700 leading-relaxed mb-4">
             Preventive plumbing maintenance is the best way to avoid expensive emergency repairs.
-            Chaudhary Plumbing Works provides professional plumbing inspection and maintenance services across Bhiwadi, Rajasthan.
+            Chaudhary Plumbing Works provides professional plumbing inspection and maintenance services across Basti, Uttar Pradesh, India.
             A routine check-up can identify small leaks, worn valves, and weak pipe joints before they cause serious water damage.
           </p>
           <p className="text-lg text-gray-700 leading-relaxed">
-            We serve residential homes, commercial properties, and industrial premises in UIT Sector 3, Chopanki, Tapukara,
-            Khushkhera, and all areas of Bhiwadi.
+            We serve residential homes, commercial properties, and industrial premises in Saltauwa,Walterganj,Hanumanganj,Dasia,Bhanpur,Basti,Gaura,Puraina,Rudhauli and all areas of Basti.
           </p>
         </section>
 
@@ -111,11 +110,11 @@ export default function GeneralMaintenance() {
           <h2 className="text-2xl md:text-3xl font-bold mb-6">Why Choose Chaudhary Plumbing Works?</h2>
           <ul className="space-y-4">
             {[
-              'Thorough inspection by experienced Bhiwadi plumber',
+              'Thorough inspection by experienced Basti plumber',
               'Catch problems early — save money on repairs',
               'Detailed findings and honest recommendations',
               'Available for both residential and commercial properties',
-              'Flexible scheduling across Bhiwadi',
+              'Flexible scheduling across Basti',
               'Transparent, upfront pricing',
             ].map((item, i) => (
               <li key={i} className="flex items-start gap-3">
@@ -127,7 +126,7 @@ export default function GeneralMaintenance() {
         </section>
 
         <section className="text-center mb-12">
-          <h2 className="text-2xl font-bold text-brand-navy mb-3">Book a Plumbing Check-Up in Bhiwadi</h2>
+          <h2 className="text-2xl font-bold text-brand-navy mb-3">Book a Plumbing Check-Up in Basti</h2>
           <p className="text-gray-600 mb-6 text-lg">A small maintenance visit today can prevent a big, costly emergency tomorrow.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={`tel:${BUSINESS.phone}`} className="inline-flex justify-center items-center gap-2 rounded-lg bg-brand-navy text-white font-bold px-8 py-4 text-lg hover:bg-opacity-90 transition-all">
@@ -141,7 +140,7 @@ export default function GeneralMaintenance() {
 
         <p className="text-gray-500 text-center">
           Need another plumbing service?{' '}
-          <Link to="/services" className="underline text-brand-navy font-semibold">View all plumbing services in Bhiwadi</Link>.
+          <Link to="/services" className="underline text-brand-navy font-semibold">View all plumbing services in Basti</Link>.
         </p>
       </div>
     </main>

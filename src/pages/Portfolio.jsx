@@ -27,7 +27,7 @@ useEffect(() => {
 
   description.setAttribute(
     'content',
-    `Explore plumbing work and project photos featured by ${BUSINESS.name} in Bhiwadi, Rajasthan. View our portfolio and contact us about your plumbing requirements.`
+    `Explore plumbing work and project photos featured by ${BUSINESS.name} in Basti, Uttar Pradesh. View our portfolio and contact us about your plumbing requirements.`
   );
 }, []);
 
@@ -105,7 +105,7 @@ useEffect(() => {
                     {img ? (
                       <img 
                         src={img} 
-                        alt={`${catTitle} work by plumber in Bhiwadi Rajasthan — Chaudhary Plumbing Works`}
+                        alt={`${catTitle} work by plumber in Basti, Uttar Pradesh, India — Chaudhary Plumbing Works`}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         loading="lazy"
                         decoding="async"

@@ -9,13 +9,13 @@ const Footer = () => {
   const { t } = useLanguage();
 
   const serviceLinks = [
-    { label: 'Pipe Leakage Repair', to: '/pipe-leakage-repair-bhiwadi' },
-    { label: 'Bathroom Plumbing', to: '/bathroom-plumbing-bhiwadi' },
-    { label: 'Tap & Faucet Repair', to: '/tap-repair-bhiwadi' },
-    { label: 'Drainage Repair', to: '/drainage-repair-bhiwadi' },
-    { label: 'Water Tank Plumbing', to: '/water-tank-plumbing-bhiwadi' },
-    { label: 'Sanitary Fitting', to: '/sanitary-fitting-bhiwadi' },
-    { label: 'General Maintenance', to: '/general-plumbing-maintenance-bhiwadi' },
+    { label: 'Pipe Leakage Repair', to: '/pipe-leakage-repair-basti' },
+    { label: 'Bathroom Plumbing', to: '/bathroom-plumbing-basti' },
+    { label: 'Tap & Faucet Repair', to: '/tap-repair-basti' },
+    { label: 'Drainage Repair', to: '/drainage-repair-basti' },
+    { label: 'Water Tank Plumbing', to: '/water-tank-plumbing-basti' },
+    { label: 'Sanitary Fitting', to: '/sanitary-fitting-basti' },
+    { label: 'General Maintenance', to: '/general-plumbing-maintenance-basti' },
   ];
 
   return (
@@ -44,7 +44,7 @@ const Footer = () => {
               </div>
             </Link>
             <p className="text-gray-300 text-sm leading-relaxed">
-              Professional plumber in Bhiwadi, Rajasthan. Serving UIT Sector 3, Chopanki, Tapukara, Khushkhera &amp; surrounding areas.
+              Professional plumber in Basti, Uttar Pradesh, India. Serving Rudhauli, Dasia, Puraina, Gaura,Hanumanganj &amp; surrounding areas.
             </p>
           </div>
 
@@ -62,7 +62,7 @@ const Footer = () => {
 
           {/* Services Col — deep internal linking for SEO */}
           <div>
-            <h3 className="font-semibold text-lg mb-4 text-white">Our Services in Bhiwadi</h3>
+            <h3 className="font-semibold text-lg mb-4 text-white">Our Services in Basti</h3>
             <ul className="space-y-2">
               {serviceLinks.map((s) => (
                 <li key={s.to}>
@@ -103,7 +103,7 @@ const Footer = () => {
 
         <div className="border-t border-gray-700 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400 gap-2">
           <p>&copy; {currentYear} {BUSINESS.name}. {t('footer.rights')}</p>
-          <p>Plumber in Bhiwadi, Rajasthan — Serving Bhiwadi &amp; Surrounding Areas</p>
+          <p>Plumber in Basti, Uttar Pradesh, India — Serving Basti &amp; Surrounding Areas</p>
         </div>
       </div>
     </footer>

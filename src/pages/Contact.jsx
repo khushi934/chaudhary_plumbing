@@ -10,25 +10,25 @@ const Contact = () => {
   //   document.querySelector('meta[name="description"]')?.setAttribute('content', `Get in touch with ${BUSINESS.name} for all your plumbing needs. Call or WhatsApp us today.`);
   // }, []);
 
-useEffect(() => {
-  document.title =
-    `Contact a Plumber in Bhiwadi | ${BUSINESS.name}`;
+  useEffect(() => {
+    document.title =
+      `Contact a Plumber in Basti | ${BUSINESS.name}`;
 
-  let description = document.querySelector(
-    'meta[name="description"]'
-  );
+    let description = document.querySelector(
+      'meta[name="description"]'
+    );
 
-  if (!description) {
-    description = document.createElement('meta');
-    description.setAttribute('name', 'description');
-    document.head.appendChild(description);
-  }
+    if (!description) {
+      description = document.createElement('meta');
+      description.setAttribute('name', 'description');
+      document.head.appendChild(description);
+    }
 
-  description.setAttribute(
-    'content',
-    `Contact ${BUSINESS.name} for plumbing enquiries in Bhiwadi, Rajasthan. Call or message us to discuss your plumbing requirements.`
-  );
-}, []);
+    description.setAttribute(
+      'content',
+      `Contact ${BUSINESS.name} for plumbing enquiries in Basti, Uttar Pradesh. Call or message us to discuss your plumbing requirements.`
+    );
+  }, []);
 
   const whatsappUrl = `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent("Hello, I need a plumber.")}`;
   const mapSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BUSINESS.address)}`;
@@ -45,11 +45,11 @@ useEffect(() => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
         <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
           <div className="grid grid-cols-1 md:grid-cols-2">
-            
+
             {/* Contact Details */}
             <div className="p-8 md:p-12 space-y-8 bg-brand-navy text-white">
               <h2 className="text-2xl font-bold mb-6">{t('contact.contactInfo')}</h2>
-              
+
               <div className="flex items-start gap-4">
                 <Phone className="w-6 h-6 text-brand-green flex-shrink-0 mt-1" />
                 <div>
@@ -65,9 +65,9 @@ useEffect(() => {
                 <MessageCircle className="w-6 h-6 text-brand-green flex-shrink-0 mt-1" />
                 <div>
                   <h3 className="font-semibold text-lg text-gray-200">{t('contact.whatsapp')}</h3>
-                  <a 
-                    href={whatsappUrl} 
-                    target="_blank" 
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
                     rel="noopener noreferrer"
                     className="text-xl font-medium hover:text-brand-green transition-colors"
                   >
@@ -84,7 +84,7 @@ useEffect(() => {
                   <p className="text-lg text-gray-100">
                     {BUSINESS.address}
                   </p>
-                  <a 
+                  <a
                     href={mapSearchUrl}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -111,16 +111,16 @@ useEffect(() => {
               <p className="text-gray-600 mb-8 text-lg">
                 {t('contact.reachOutMessage')}
               </p>
-              
-              <a 
+
+              <a
                 href={`tel:${BUSINESS.phone}`}
                 className="w-full flex items-center justify-center gap-3 py-4 bg-brand-navy text-white text-lg font-bold rounded-xl hover:bg-opacity-90 transition-all shadow-md shadow-brand-navy/10"
               >
                 <Phone className="w-6 h-6" />
                 {t('contact.callPhone')} {BUSINESS.phone}
               </a>
-              
-              <a 
+
+              <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"

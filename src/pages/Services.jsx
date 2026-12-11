@@ -7,22 +7,22 @@ import { useLanguage } from '../context/LanguageContext';
 
 // Map service IDs to their dedicated SEO landing pages
 const SERVICE_PAGE_MAP = {
-  'pipe-leakage': '/pipe-leakage-repair-bhiwadi',
-  'bathroom-plumbing': '/bathroom-plumbing-bhiwadi',
-  'tap-faucet': '/tap-repair-bhiwadi',
-  'sanitary-fitting': '/sanitary-fitting-bhiwadi',
-  'water-tank': '/water-tank-plumbing-bhiwadi',
-  'drainage-repair': '/drainage-repair-bhiwadi',
-  'general-maintenance': '/general-plumbing-maintenance-bhiwadi',
+  'pipe-leakage': '/pipe-leakage-repair-basti',
+  'bathroom-plumbing': '/bathroom-plumbing-basti',
+  'tap-faucet': '/tap-repair-basti',
+  'sanitary-fitting': '/sanitary-fitting-basti',
+  'water-tank': '/water-tank-plumbing-basti',
+  'drainage-repair': '/drainage-repair-basti',
+  'general-maintenance': '/general-plumbing-maintenance-basti',
 };
 
 const Services = () => {
   const { t } = useLanguage();
 
   useEffect(() => {
-    document.title = `Plumbing Services in Bhiwadi, Rajasthan | ${BUSINESS.name}`;
+    document.title = `Plumbing Services in Basti, Rajasthan | ${BUSINESS.name}`;
 
-    const description = `Explore plumbing services in Bhiwadi, Rajasthan from ${BUSINESS.name}. Pipe leakage repair, bathroom fitting, tap repair, drainage repair, water tank plumbing & more. Call now!`;
+    const description = `Explore plumbing services in Basti, Uttar Pradesh from ${BUSINESS.name}. Pipe leakage repair, bathroom fitting, tap repair, drainage repair, water tank plumbing & more. Call now!`;
 
     let metaDescription = document.querySelector('meta[name="description"]');
     if (!metaDescription) {
@@ -36,7 +36,7 @@ const Services = () => {
     if (canonical) canonical.setAttribute('href', 'https://www.chaudharyplumbingworks.tech/services');
 
     let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', `Plumbing Services in Bhiwadi, Rajasthan | ${BUSINESS.name}`);
+    if (ogTitle) ogTitle.setAttribute('content', `Plumbing Services in Basti, Uttar Pradesh | ${BUSINESS.name}`);
     let ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl) ogUrl.setAttribute('content', 'https://www.chaudharyplumbingworks.tech/services');
   }, []);
@@ -59,7 +59,7 @@ const Services = () => {
     <div className="bg-gray-50 min-h-screen">
       <div className="bg-brand-navy pt-20 pb-16 text-center text-white">
         <h1 className="text-4xl md:text-5xl font-bold mb-4">
-          Plumbing Services in Bhiwadi, Rajasthan
+          Plumbing Services in Basti, Uttar Pradesh, India
         </h1>
         <p className="text-lg text-gray-300 max-w-2xl mx-auto px-4">
           {t('services.subtitle')}

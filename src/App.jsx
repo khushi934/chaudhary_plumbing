@@ -28,13 +28,13 @@ function App() {
             <Route path="/portfolio" element={<Portfolio />} />
             <Route path="/contact" element={<Contact />} />
             {/* Service Landing Pages — SEO */}
-            <Route path="/pipe-leakage-repair-bhiwadi" element={<PipeLeakageRepair />} />
-            <Route path="/bathroom-plumbing-bhiwadi" element={<BathroomPlumbing />} />
-            <Route path="/tap-repair-bhiwadi" element={<TapFaucetRepair />} />
-            <Route path="/drainage-repair-bhiwadi" element={<DrainageRepair />} />
-            <Route path="/water-tank-plumbing-bhiwadi" element={<WaterTankPlumbing />} />
-            <Route path="/sanitary-fitting-bhiwadi" element={<SanitaryFitting />} />
-            <Route path="/general-plumbing-maintenance-bhiwadi" element={<GeneralMaintenance />} />
+            <Route path="/pipe-leakage-repair-basti" element={<PipeLeakageRepair />} />
+            <Route path="/bathroom-plumbing-basti" element={<BathroomPlumbing />} />
+            <Route path="/tap-repair-basti" element={<TapFaucetRepair />} />
+            <Route path="/drainage-repair-basti" element={<DrainageRepair />} />
+            <Route path="/water-tank-plumbing-basti" element={<WaterTankPlumbing />} />
+            <Route path="/sanitary-fitting-basti" element={<SanitaryFitting />} />
+            <Route path="/general-plumbing-maintenance-basti" element={<GeneralMaintenance />} />
           </Routes>
         </main>
         <Footer />

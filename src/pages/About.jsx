@@ -11,25 +11,25 @@ const About = () => {
   // }, []);
 
 
-useEffect(() => {
-  document.title =
-    `About ${BUSINESS.name} | Bhiwadi, Rajasthan`;
+  useEffect(() => {
+    document.title =
+      `About ${BUSINESS.name} | Basti, Uttar Pradesh`;
 
-  let description = document.querySelector(
-    'meta[name="description"]'
-  );
+    let description = document.querySelector(
+      'meta[name="description"]'
+    );
 
-  if (!description) {
-    description = document.createElement('meta');
-    description.setAttribute('name', 'description');
-    document.head.appendChild(description);
-  }
+    if (!description) {
+      description = document.createElement('meta');
+      description.setAttribute('name', 'description');
+      document.head.appendChild(description);
+    }
 
-  description.setAttribute(
-    'content',
-    `Learn about ${BUSINESS.name}, a plumbing business serving customers in Bhiwadi, Rajasthan. Explore our approach to plumbing services and customer support.`
-  );
-}, []);
+    description.setAttribute(
+      'content',
+      `Learn about ${BUSINESS.name}, a plumbing business serving customers in Basti, Uttar Pradesh. Explore our approach to plumbing services and customer support.`
+    );
+  }, []);
 
   return (
     <div className="bg-white min-h-screen">
@@ -43,7 +43,7 @@ useEffect(() => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
         <div className="flex flex-col lg:flex-row gap-16 items-center">
-          
+
           <div className="flex-1 space-y-6">
             <h2 className="text-3xl font-bold text-gray-900">{t('about.whoWeAre')}</h2>
             <p className="text-lg text-gray-600 leading-relaxed">
@@ -69,7 +69,7 @@ useEffect(() => {
       <div className="bg-gray-50 py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            
+
             <div className="text-center p-6 space-y-4">
               <div className="w-16 h-16 mx-auto bg-brand-navy rounded-full flex items-center justify-center text-white shadow-md">
                 <Target className="w-8 h-8" />
