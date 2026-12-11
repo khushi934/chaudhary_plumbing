@@ -2,43 +2,35 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageCircle, Wrench, Droplets, ShowerHead, Bath, Container, Activity, Settings, ArrowRight } from 'lucide-react';
 import { BUSINESS } from '../data/business';
-import { SERVICES } from '../data/services';
+import { SERVICES, SERVICE_PAGE_MAP } from '../data/services';
 import { useLanguage } from '../context/LanguageContext';
-
-// Map service IDs to their dedicated SEO landing pages
-const SERVICE_PAGE_MAP = {
-  'pipe-leakage': '/pipe-leakage-repair-basti',
-  'bathroom-plumbing': '/bathroom-plumbing-basti',
-  'tap-faucet': '/tap-repair-basti',
-  'sanitary-fitting': '/sanitary-fitting-basti',
-  'water-tank': '/water-tank-plumbing-basti',
-  'drainage-repair': '/drainage-repair-basti',
-  'general-maintenance': '/general-plumbing-maintenance-basti',
-};
+import { updateSEO, buildBreadcrumbSchema } from '../utils/seo';
 
 const Services = () => {
   const { t } = useLanguage();
 
   useEffect(() => {
-    document.title = `Plumbing Services in Basti, Rajasthan | ${BUSINESS.name}`;
-
-    const description = `Explore plumbing services in Basti, Uttar Pradesh from ${BUSINESS.name}. Pipe leakage repair, bathroom fitting, tap repair, drainage repair, water tank plumbing & more. Call now!`;
-
-    let metaDescription = document.querySelector('meta[name="description"]');
-    if (!metaDescription) {
-      metaDescription = document.createElement('meta');
-      metaDescription.setAttribute('name', 'description');
-      document.head.appendChild(metaDescription);
-    }
-    metaDescription.setAttribute('content', description);
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', 'https://www.chaudharyplumbingworks.tech/services');
-
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', `Plumbing Services in Basti, Uttar Pradesh | ${BUSINESS.name}`);
-    let ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute('content', 'https://www.chaudharyplumbingworks.tech/services');
+    const title = `Plumbing Services in Basti, Uttar Pradesh | ${BUSINESS.name}`;
+    const description = `Best plumbing services in Basti, Uttar Pradesh by ${BUSINESS.name}. Pipe leakage repair, bathroom fitting, tap repair, drainage repair, water pipeline & tank plumbing. Call ${BUSINESS.phone}.`;
+    return updateSEO({
+      title,
+      description,
+      path: '/services',
+      keywords: 'plumbing services in basti, best plumbing services in basti, pipe leakage repair in basti, bathroom fitting in basti, tap repair in basti, drainage repair in basti, residential plumbing services in basti',
+      schema: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          name: title,
+          description,
+          url: `${BUSINESS.siteUrl}/services`,
+        },
+        buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: '/services' },
+        ]),
+      ],
+    });
   }, []);
 
   const getIcon = (iconName) => {
@@ -59,7 +51,7 @@ const Services = () => {
     <div className="bg-gray-50 min-h-screen">
       <div className="bg-brand-navy pt-20 pb-16 text-center text-white">
         <h1 className="text-4xl md:text-5xl font-bold mb-4">
-          Plumbing Services in Basti, Uttar Pradesh, India
+          Plumbing Services in Basti, Uttar Pradesh
         </h1>
         <p className="text-lg text-gray-300 max-w-2xl mx-auto px-4">
           {t('services.subtitle')}
@@ -70,7 +62,7 @@ const Services = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {SERVICES.map((service) => {
             const dynamicTitle = t(`servicesData.${service.id}.title`) || service.title;
-            const whatsappMsg = `Hello, I am interested in your ${dynamicTitle} service.`;
+            const whatsappMsg = `Hello, I am interested in your ${dynamicTitle} service in Basti.`;
             const whatsappUrl = `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(whatsappMsg)}`;
             const servicePage = SERVICE_PAGE_MAP[service.id];
             

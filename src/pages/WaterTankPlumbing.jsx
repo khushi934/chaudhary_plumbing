@@ -2,45 +2,29 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, MessageCircle, CheckCircle2, Droplets, Wrench, Settings } from 'lucide-react';
 import { BUSINESS } from '../data/business';
+import { updateSEO, buildServiceSchema } from '../utils/seo';
+import RelatedServices from '../components/RelatedServices';
+
+const PAGE_PATH = '/water-tank-plumbing-basti';
 
 export default function WaterTankPlumbing() {
   useEffect(() => {
-    document.title = `Water Tank Plumbing in Basti, Uttar Pradesh | ${BUSINESS.name}`;
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', 'https://www.chaudharyplumbingworks.tech/water-tank-plumbing-basti');
-
-    let desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', `Water tank installation, repair & plumbing services in Basti, Uttar Pradesh by ${BUSINESS.name}. Overhead & underground tank connections, ball valve repair, tank cleaning. Call ${BUSINESS.phone}.`);
-
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', `Water Tank Plumbing in Basti | ${BUSINESS.name}`);
-    let ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute('content', 'https://www.chaudharyplumbingworks.tech/water-tank-plumbing-basti');
-
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.id = 'service-schema';
-    script.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": "Water Tank Plumbing in Basti",
-      "provider": {
-        "@type": "Plumber",
-        "name": "Chaudhary Plumbing Works",
-        "telephone": BUSINESS.phone,
-        "address": { "@type": "PostalAddress", "addressLocality": "Basti", "addressRegion": "Uttar Pradesh", "addressCountry": "IN" }
-      },
-      "areaServed": { "@type": "City", "name": "Basti" },
-      "description": "Water tank plumbing, installation and repair services in Basti, Uttar Pradesh. Overhead and underground tank connections, ball valve repair, and water tank maintenance."
+    const title = `Water Tank Plumbing in Basti, Uttar Pradesh | ${BUSINESS.name}`;
+    const description = `Water tank installation, pipeline connection & plumbing services in Basti, Uttar Pradesh by ${BUSINESS.name}. Overhead & underground tanks, ball valve repair. Call ${BUSINESS.phone}.`;
+    return updateSEO({
+      title,
+      description,
+      path: PAGE_PATH,
+      keywords: 'water tank plumbing basti, water pipeline repair in basti, overhead tank fitting basti uttar pradesh',
+      schema: buildServiceSchema({
+        name: 'Water Tank Plumbing in Basti, Uttar Pradesh',
+        description,
+        path: PAGE_PATH,
+      }),
     });
-    const old = document.getElementById('service-schema');
-    if (old) old.remove();
-    document.head.appendChild(script);
-    return () => { const s = document.getElementById('service-schema'); if (s) s.remove(); };
   }, []);
 
-  const whatsappUrl = `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent('Hello, I need water tank plumbing help in Basti, Uttar Pradesh, India.')}`;
+  const whatsappUrl = `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent('Hello, I need water tank plumbing help in Basti, Uttar Pradesh.')}`;
 
   const services = [
     { icon: <Droplets className="w-6 h-6 text-blue-500" />, title: 'Overhead Tank Installation', desc: 'Proper plumbing connections for new overhead tanks including inlet, outlet, and overflow pipes.' },
@@ -63,10 +47,10 @@ export default function WaterTankPlumbing() {
             <span className="text-gray-300">Water Tank Plumbing</span>
           </nav>
           <h1 className="text-3xl md:text-5xl font-bold mb-4">
-            Water Tank Plumbing in Basti, Uttar Pradesh, India
+            Water Tank Plumbing in Basti, Uttar Pradesh
           </h1>
           <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-            Professional water tank installation, pipe connections, ball valve repair and maintenance services in Basti, Uttar Pradesh, India.
+            Professional water tank installation, pipe connections, ball valve repair and maintenance services in Basti, Uttar Pradesh.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
             <a href={`tel:${BUSINESS.phone}`} className="inline-flex justify-center items-center gap-2 rounded-lg bg-white text-brand-navy font-bold px-8 py-3 text-lg hover:bg-gray-100 transition-all">
@@ -85,13 +69,12 @@ export default function WaterTankPlumbing() {
             Water Tank Plumbing Services in Basti
           </h2>
           <p className="text-lg text-gray-700 leading-relaxed mb-4">
-            Chaudhary Plumbing Works provides complete water tank plumbing services across Basti and surrounding areas.
+            Chaudhary Plumbing Works provides complete water tank plumbing services across Basti, Uttar Pradesh.
             Whether you need a new overhead tank connected, a ball valve replaced, or an underground sump tank plumbed,
             our experienced team gets the job done right.
           </p>
           <p className="text-lg text-gray-700 leading-relaxed">
-            We serve residential homes, apartments, shops, and commercial properties in Basti, Rudhauli,Hanumanganj,Gaura,Puraina
-             and nearby areas of Basti, India.
+            Based at {BUSINESS.streetAddress}, we serve residential homes, apartments, shops, and commercial properties in Basti and surrounding areas of Uttar Pradesh.
           </p>
         </section>
 
@@ -116,7 +99,7 @@ export default function WaterTankPlumbing() {
               'Proper pipe sizing and fittings for long-lasting connections',
               'Both overhead and underground tank services',
               'Affordable rates with no hidden charges',
-              'Trusted by families and businesses across Basti',
+              'Serving families and properties across Basti, Uttar Pradesh',
             ].map((item, i) => (
               <li key={i} className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-green-400 flex-shrink-0 mt-1" />
@@ -128,7 +111,7 @@ export default function WaterTankPlumbing() {
 
         <section className="text-center mb-12">
           <h2 className="text-2xl font-bold text-brand-navy mb-3">Water Tank Problem in Basti?</h2>
-          <p className="text-gray-600 mb-6 text-lg">Call us now for professional water tank plumbing anywhere in Basti, Uttar Pradesh, India.</p>
+          <p className="text-gray-600 mb-6 text-lg">Call us now for professional water tank plumbing anywhere in Basti, Uttar Pradesh.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={`tel:${BUSINESS.phone}`} className="inline-flex justify-center items-center gap-2 rounded-lg bg-brand-navy text-white font-bold px-8 py-4 text-lg hover:bg-opacity-90 transition-all">
               <Phone className="w-5 h-5" /> Call {BUSINESS.phone}
@@ -139,10 +122,7 @@ export default function WaterTankPlumbing() {
           </div>
         </section>
 
-        <p className="text-gray-500 text-center">
-          Need another plumbing service?{' '}
-          <Link to="/services" className="underline text-brand-navy font-semibold">View all plumbing services in Basti</Link>.
-        </p>
+        <RelatedServices currentPath={PAGE_PATH} />
       </div>
     </main>
   );

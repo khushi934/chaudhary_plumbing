@@ -2,45 +2,29 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, MessageCircle, CheckCircle2, Wrench, Settings, Bath } from 'lucide-react';
 import { BUSINESS } from '../data/business';
+import { updateSEO, buildServiceSchema } from '../utils/seo';
+import RelatedServices from '../components/RelatedServices';
+
+const PAGE_PATH = '/sanitary-fitting-basti';
 
 export default function SanitaryFitting() {
   useEffect(() => {
-    document.title = `Sanitary Fitting & Installation in Basti, Uttar Pradesh | ${BUSINESS.name}`;
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', 'https://www.chaudharyplumbingworks.tech/sanitary-fitting-basti');
-
-    let desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', `Sanitary fitting and installation services in Basti, Uttar Pradesh by ${BUSINESS.name}. Washbasin, toilet, flush tank, commode installation & replacement. Call ${BUSINESS.phone}.`);
-
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', `Sanitary Fitting & Installation in Basti | ${BUSINESS.name}`);
-    let ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute('content', 'https://www.chaudharyplumbingworks.tech/sanitary-fitting-basti');
-
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.id = 'service-schema';
-    script.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": "Sanitary Fitting and Installation in Basti",
-      "provider": {
-        "@type": "Plumber",
-        "name": "Chaudhary Plumbing Works",
-        "telephone": BUSINESS.phone,
-        "address": { "@type": "PostalAddress", "addressLocality": "Basti", "addressRegion": "Uttar Pradesh", "addressCountry": "IN" }
-      },
-      "areaServed": { "@type": "City", "name": "Basti" },
-      "description": "Sanitary fitting and installation in Basti, Uttar Pradesh. Washbasin, toilet commode, flush tank, and complete sanitary ware installation for homes and properties."
+    const title = `Sanitary Fitting & Installation in Basti, Uttar Pradesh | ${BUSINESS.name}`;
+    const description = `Sanitary fitting and installation services in Basti, Uttar Pradesh by ${BUSINESS.name}. Washbasin, toilet, flush tank, commode installation & replacement. Call ${BUSINESS.phone}.`;
+    return updateSEO({
+      title,
+      description,
+      path: PAGE_PATH,
+      keywords: 'sanitary fitting basti, bathroom fitting in basti, toilet installation basti uttar pradesh, washbasin fitting basti',
+      schema: buildServiceSchema({
+        name: 'Sanitary Fitting and Installation in Basti, Uttar Pradesh',
+        description,
+        path: PAGE_PATH,
+      }),
     });
-    const old = document.getElementById('service-schema');
-    if (old) old.remove();
-    document.head.appendChild(script);
-    return () => { const s = document.getElementById('service-schema'); if (s) s.remove(); };
   }, []);
 
-  const whatsappUrl = `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent('Hello, I need sanitary fitting help in Basti, Uttar Pradesh, India.')}`;
+  const whatsappUrl = `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent('Hello, I need sanitary fitting help in Basti, Uttar Pradesh.')}`;
 
   const services = [
     { icon: <Bath className="w-6 h-6 text-blue-500" />, title: 'Toilet / Commode Installation', desc: 'Installing Western and Indian style commodes with proper plumbing connections and wax ring sealing.' },
@@ -63,10 +47,10 @@ export default function SanitaryFitting() {
             <span className="text-gray-300">Sanitary Fitting</span>
           </nav>
           <h1 className="text-3xl md:text-5xl font-bold mb-4">
-            Sanitary Fitting &amp; Installation in Basti, Uttar Pradesh, India
+            Sanitary Fitting &amp; Installation in Basti, Uttar Pradesh
           </h1>
           <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-            Professional washbasin, toilet, flush tank and sanitary ware installation and replacement services in Basti, Uttar Pradesh, India.
+            Professional washbasin, toilet, flush tank and sanitary ware installation and replacement services in Basti, Uttar Pradesh.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
             <a href={`tel:${BUSINESS.phone}`} className="inline-flex justify-center items-center gap-2 rounded-lg bg-white text-brand-navy font-bold px-8 py-3 text-lg hover:bg-gray-100 transition-all">
@@ -82,12 +66,12 @@ export default function SanitaryFitting() {
       <div className="max-w-5xl mx-auto px-4 py-12 md:py-20">
         <section className="mb-12">
           <h2 className="text-2xl md:text-3xl font-bold text-brand-navy mb-4">
-            Sanitary Fitting Services in Basti, Uttar Pradesh, India
+            Sanitary Fitting Services in Basti, Uttar Pradesh
           </h2>
           <p className="text-lg text-gray-700 leading-relaxed mb-4">
-            Chaudhary Plumbing Works provides complete sanitary fitting and installation services across Basti, Uttar Pradesh, India.
+            Chaudhary Plumbing Works provides complete sanitary fitting and installation services across Basti, Uttar Pradesh.
             From installing a new toilet to replacing a broken washbasin, we handle all sanitary ware work with precision.
-            We serve Rudhauli,Basti,Saltauwa,Hanumanganj,Gaura,Dasia,Puraina and all surrounding areas of Basti.
+            Based at {BUSINESS.streetAddress}, we serve customers throughout Basti and surrounding areas.
           </p>
           <p className="text-lg text-gray-700 leading-relaxed">
             Whether you're renovating your bathroom or need a single fixture replaced, our experienced team ensures clean,
@@ -116,7 +100,7 @@ export default function SanitaryFitting() {
               'Works with all brands of sanitary ware',
               'Both new installation and replacement services',
               'Honest pricing before work begins',
-              'Available 6 days a week across Basti',
+              'Available 6 days a week across Basti, Uttar Pradesh',
             ].map((item, i) => (
               <li key={i} className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-green-400 flex-shrink-0 mt-1" />
@@ -139,10 +123,7 @@ export default function SanitaryFitting() {
           </div>
         </section>
 
-        <p className="text-gray-500 text-center">
-          Need another plumbing service?{' '}
-          <Link to="/services" className="underline text-brand-navy font-semibold">View all plumbing services in Basti</Link>.
-        </p>
+        <RelatedServices currentPath={PAGE_PATH} />
       </div>
     </main>
   );

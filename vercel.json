@@ -1,4 +1,42 @@
 {
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/pipe-leakage-repair-bhiwadi",
+      "destination": "/pipe-leakage-repair-basti",
+      "permanent": true
+    },
+    {
+      "source": "/bathroom-plumbing-bhiwadi",
+      "destination": "/bathroom-plumbing-basti",
+      "permanent": true
+    },
+    {
+      "source": "/tap-repair-bhiwadi",
+      "destination": "/tap-repair-basti",
+      "permanent": true
+    },
+    {
+      "source": "/drainage-repair-bhiwadi",
+      "destination": "/drainage-repair-basti",
+      "permanent": true
+    },
+    {
+      "source": "/water-tank-plumbing-bhiwadi",
+      "destination": "/water-tank-plumbing-basti",
+      "permanent": true
+    },
+    {
+      "source": "/sanitary-fitting-bhiwadi",
+      "destination": "/sanitary-fitting-basti",
+      "permanent": true
+    },
+    {
+      "source": "/general-plumbing-maintenance-bhiwadi",
+      "destination": "/general-plumbing-maintenance-basti",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!.*\\.).*)",

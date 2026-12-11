@@ -1,34 +1,32 @@
-import { updateSEO } from '../utils/seo';
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, MessageCircle, CheckCircle2, AlertTriangle, Wrench, Droplets } from 'lucide-react';
 import { BUSINESS } from '../data/business';
+import { updateSEO, buildServiceSchema } from '../utils/seo';
+import RelatedServices from '../components/RelatedServices';
+
+const PAGE_PATH = '/pipe-leakage-repair-basti';
 
 export default function PipeLeakageRepair() {
   useEffect(() => {
-    document.title = `Pipe Leakage Repair in Basti, Uttar Pradesh | ${BUSINESS.name}`;
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', 'https://www.chaudharyplumbingworks.tech/pipe-leakage-repair-basti');
-
-    let desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', `Expert pipe leakage repair in Basti, Uttar Pradesh by ${BUSINESS.name}. We fix burst pipes, hidden leaks, bathroom leakage & water seepage. Call ${BUSINESS.phone} for fast response.`);
-
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', `Pipe Leakage Repair in Basti | ${BUSINESS.name}`);
-    let ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute('content', 'https://www.chaudharyplumbingworks.tech/pipe-leakage-repair-basti');
-
-    updateSEO(
-      `Pipe Leakage Repair in Basti| ${BUSINESS.name}`,
-      `Expert pipe leakage repair in Basti,Uttar Pradesh. We fix burst pipes, hidden leaks & water seepage. Call now!`,
-      '/pipe-leakage-repair-basti'
-    );
+    const title = `Pipe Leakage Repair in Basti, Uttar Pradesh | ${BUSINESS.name}`;
+    const description = `Expert pipe leakage and water pipeline repair in Basti, Uttar Pradesh by ${BUSINESS.name}. Fixing burst pipes, hidden wall leaks, and bathroom seepage. Call ${BUSINESS.phone}.`;
+    return updateSEO({
+      title,
+      description,
+      path: PAGE_PATH,
+      keywords: 'pipe leakage repair in basti, water pipeline repair in basti, plumber in basti uttar pradesh, hidden pipe leak repair basti',
+      schema: buildServiceSchema({
+        name: 'Pipe Leakage Repair in Basti, Uttar Pradesh',
+        description,
+        path: PAGE_PATH,
+      }),
+    });
   }, []);
 
   const whatsappUrl =
     `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(
-      'Hello, I need help with pipe leakage repair in Basti, Uttar Pradesh, India.'
+      'Hello, I need help with pipe leakage repair in Basti, Uttar Pradesh.'
     )}`;
 
   const problems = [
@@ -53,11 +51,11 @@ export default function PipeLeakageRepair() {
             <span className="text-gray-300">Pipe Leakage Repair</span>
           </nav>
           <h1 className="text-3xl md:text-5xl font-bold mb-4">
-            Pipe Leakage Repair in Basti, Uttar Pradesh, India
+            Pipe Leakage Repair in Basti, Uttar Pradesh
           </h1>
           <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-            Fast, reliable pipe leak detection and repair service in Basti. 
-            Contact us for an immediate response to any pipe leakage problem.
+            Fast, reliable pipe leak detection and water pipeline repair service in Basti.
+            Contact us for a prompt response to any pipe leakage problem.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
             <a
@@ -85,17 +83,16 @@ export default function PipeLeakageRepair() {
         {/* Intro */}
         <section className="mb-12">
           <h2 className="text-2xl md:text-3xl font-bold text-brand-navy mb-4">
-            Trusted Pipe Leakage Repair Service in Basti
+            Trusted Pipe Leakage &amp; Water Pipeline Repair in Basti
           </h2>
           <p className="text-lg text-gray-700 leading-relaxed mb-4">
-            Chaudhary Plumbing Works provides professional pipe leakage repair services in Basti, Uttar Pradesh, India. 
-            Whether you have a small drip or a major burst pipe, our experienced team can diagnose the problem 
-            and provide a lasting repair. We serve customers across Saltauwa,Hanumanganj,Dasia,Gaura,Rudhauli,Puraina
-            and all areas of Basti.
+            Chaudhary Plumbing Works provides professional pipe leakage and water pipeline repair services in Basti, Uttar Pradesh.
+            Whether you have a small drip or a major burst pipe, our experienced team can diagnose the problem
+            and provide a lasting repair. Based in {BUSINESS.streetAddress}, we serve homes and properties across Basti and surrounding areas.
           </p>
           <p className="text-lg text-gray-700 leading-relaxed">
-            Pipe leaks left untreated can cause serious damage to your walls, flooring, and structure. 
-            Contact us as soon as you notice signs of leakage — wet walls, reduced water pressure, 
+            Pipe leaks left untreated can cause serious damage to your walls, flooring, and structure.
+            Contact us as soon as you notice signs of leakage — wet walls, reduced water pressure,
             unusually high water bills, or water stains.
           </p>
         </section>
@@ -123,12 +120,12 @@ export default function PipeLeakageRepair() {
           <h2 className="text-2xl md:text-3xl font-bold mb-6">Why Choose Chaudhary Plumbing Works?</h2>
           <ul className="space-y-4">
             {[
-              'Experienced plumber based in Basti, Uttar Pradesh, India',
+              'Experienced plumber based in Basti, Uttar Pradesh',
               'Fast response — available 6 days a week',
               'Transparent pricing — no hidden charges',
               'Proper tools for leak detection including concealed pipes',
               'Quality repair materials for a long-lasting fix',
-              'Trusted by hundreds of customers across Basti',
+              'Serving residential properties across Basti and nearby areas',
             ].map((item, i) => (
               <li key={i} className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-green-400 flex-shrink-0 mt-1" />
@@ -140,9 +137,9 @@ export default function PipeLeakageRepair() {
 
         {/* CTA */}
         <section className="text-center mb-12">
-          <h2 className="text-2xl font-bold text-brand-navy mb-3">Have a Pipe Leakage Problem?</h2>
+          <h2 className="text-2xl font-bold text-brand-navy mb-3">Have a Pipe Leakage Problem in Basti?</h2>
           <p className="text-gray-600 mb-6 text-lg">
-            Don't wait — contact us now for a quick response in Basti and surrounding areas.
+            Don't wait — contact us now for a quick response in Basti, Uttar Pradesh and surrounding areas.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
@@ -164,12 +161,7 @@ export default function PipeLeakageRepair() {
           </div>
         </section>
 
-        <p className="text-gray-500 text-center">
-          Need another plumbing service?{' '}
-          <Link to="/services" className="underline text-brand-navy font-semibold">
-            View all plumbing services in Basti
-          </Link>.
-        </p>
+        <RelatedServices currentPath={PAGE_PATH} />
       </div>
     </main>
   );

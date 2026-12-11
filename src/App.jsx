@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import MobileContactBar from './components/MobileContactBar';
@@ -14,6 +14,7 @@ import DrainageRepair from './pages/DrainageRepair';
 import WaterTankPlumbing from './pages/WaterTankPlumbing';
 import SanitaryFitting from './pages/SanitaryFitting';
 import GeneralMaintenance from './pages/GeneralMaintenance';
+import NotFound from './pages/NotFound';
 
 function App() {
   return (
@@ -27,7 +28,8 @@ function App() {
             <Route path="/services" element={<Services />} />
             <Route path="/portfolio" element={<Portfolio />} />
             <Route path="/contact" element={<Contact />} />
-            {/* Service Landing Pages — SEO */}
+
+            {/* Canonical Service Landing Pages — Basti, Uttar Pradesh */}
             <Route path="/pipe-leakage-repair-basti" element={<PipeLeakageRepair />} />
             <Route path="/bathroom-plumbing-basti" element={<BathroomPlumbing />} />
             <Route path="/tap-repair-basti" element={<TapFaucetRepair />} />
@@ -35,6 +37,18 @@ function App() {
             <Route path="/water-tank-plumbing-basti" element={<WaterTankPlumbing />} />
             <Route path="/sanitary-fitting-basti" element={<SanitaryFitting />} />
             <Route path="/general-plumbing-maintenance-basti" element={<GeneralMaintenance />} />
+
+            {/* Redirect legacy location URLs to canonical Basti URLs */}
+            <Route path="/pipe-leakage-repair-bhiwadi" element={<Navigate to="/pipe-leakage-repair-basti" replace />} />
+            <Route path="/bathroom-plumbing-bhiwadi" element={<Navigate to="/bathroom-plumbing-basti" replace />} />
+            <Route path="/tap-repair-bhiwadi" element={<Navigate to="/tap-repair-basti" replace />} />
+            <Route path="/drainage-repair-bhiwadi" element={<Navigate to="/drainage-repair-basti" replace />} />
+            <Route path="/water-tank-plumbing-bhiwadi" element={<Navigate to="/water-tank-plumbing-basti" replace />} />
+            <Route path="/sanitary-fitting-bhiwadi" element={<Navigate to="/sanitary-fitting-basti" replace />} />
+            <Route path="/general-plumbing-maintenance-bhiwadi" element={<Navigate to="/general-plumbing-maintenance-basti" replace />} />
+
+            {/* 404 Fallback */}
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
         <Footer />

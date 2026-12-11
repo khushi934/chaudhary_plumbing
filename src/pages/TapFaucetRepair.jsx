@@ -2,45 +2,29 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, MessageCircle, CheckCircle2, Wrench, Droplets, AlertTriangle } from 'lucide-react';
 import { BUSINESS } from '../data/business';
+import { updateSEO, buildServiceSchema } from '../utils/seo';
+import RelatedServices from '../components/RelatedServices';
+
+const PAGE_PATH = '/tap-repair-basti';
 
 export default function TapFaucetRepair() {
   useEffect(() => {
-    document.title = `Tap & Faucet Repair in Basti, Uttar Pradesh | ${BUSINESS.name}`;
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', 'https://www.chaudharyplumbingworks.tech/tap-repair-basti');
-
-    let desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', `Expert tap and faucet repair in Basti, Uttar Pradesh by ${BUSINESS.name}. Fix dripping taps, leaking faucets, mixer valve repair & replacement. Call ${BUSINESS.phone} for fast service.`);
-
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', `Tap & Faucet Repair in Bhiwadi | ${BUSINESS.name}`);
-    let ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute('content', 'https://www.chaudharyplumbingworks.tech/tap-repair-basti');
-
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.id = 'service-schema';
-    script.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": "Tap and Faucet Repair in Basti",
-      "provider": {
-        "@type": "Plumber",
-        "name": "Chaudhary Plumbing Works",
-        "telephone": BUSINESS.phone,
-        "address": { "@type": "PostalAddress", "addressLocality": "Basti", "addressRegion": "Uttar Pradesh", "addressCountry": "IN" }
-      },
-      "areaServed": { "@type": "City", "name": "Basti" },
-      "description": "Tap and faucet repair and replacement services in Basti, Uttar Pradesh. Fixing dripping taps, leaking faucets, mixer valves, and water flow problems."
+    const title = `Tap & Faucet Repair in Basti, Uttar Pradesh | ${BUSINESS.name}`;
+    const description = `Expert tap repair in Basti, Uttar Pradesh by ${BUSINESS.name}. Fixing dripping taps, leaking faucets, mixer cartridges & low water flow. Call ${BUSINESS.phone}.`;
+    return updateSEO({
+      title,
+      description,
+      path: PAGE_PATH,
+      keywords: 'tap repair in basti, faucet repair basti uttar pradesh, dripping tap repair basti, mixer tap repair basti',
+      schema: buildServiceSchema({
+        name: 'Tap and Faucet Repair in Basti, Uttar Pradesh',
+        description,
+        path: PAGE_PATH,
+      }),
     });
-    const old = document.getElementById('service-schema');
-    if (old) old.remove();
-    document.head.appendChild(script);
-    return () => { const s = document.getElementById('service-schema'); if (s) s.remove(); };
   }, []);
 
-  const whatsappUrl = `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent('Hello, I need tap/faucet repair in Basti, Uttar Pradesh, India.')}`;
+  const whatsappUrl = `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent('Hello, I need tap/faucet repair in Basti, Uttar Pradesh.')}`;
 
   const problems = [
     { icon: <Droplets className="w-6 h-6 text-blue-500" />, title: 'Dripping Taps', desc: 'A dripping tap wastes hundreds of litres of water per day. We fix the root cause permanently.' },
@@ -63,7 +47,7 @@ export default function TapFaucetRepair() {
             <span className="text-gray-300">Tap &amp; Faucet Repair</span>
           </nav>
           <h1 className="text-3xl md:text-5xl font-bold mb-4">
-            Tap &amp; Faucet Repair in Basti, Uttar Pradesh, India
+            Tap &amp; Faucet Repair in Basti, Uttar Pradesh
           </h1>
           <p className="text-lg text-gray-300 max-w-2xl mx-auto">
             Dripping tap? Leaking faucet? Call Chaudhary Plumbing Works for fast, affordable tap repair services anywhere in Basti.
@@ -85,13 +69,12 @@ export default function TapFaucetRepair() {
             Professional Tap &amp; Faucet Repair in Basti
           </h2>
           <p className="text-lg text-gray-700 leading-relaxed mb-4">
-            Chaudhary Plumbing Works provides tap and faucet repair services throughout Basti and surrounding areas including
-            Saltauwa,Hanumanganj,Dasia,Puraina,Gaura,Basti. A dripping tap is not just annoying — it wastes water and increases your water bill.
-            We diagnose and fix the issue permanently using quality replacement parts.
+            Chaudhary Plumbing Works provides tap and faucet repair services throughout Basti, Uttar Pradesh, serving homes near {BUSINESS.streetAddress} and surrounding localities. A dripping tap is not just annoying — it wastes water and increases your water bill.
+            We diagnose and fix the issue cleanly using durable replacement parts.
           </p>
           <p className="text-lg text-gray-700 leading-relaxed">
-            From old-style compression taps to modern mixer faucets, our experienced plumber handles all types of tap repairs
-            and replacements at affordable prices.
+            From standard pillar taps to modern mixer faucets, our experienced plumber handles all types of tap repairs
+            and replacements at honest prices.
           </p>
         </section>
 
@@ -111,12 +94,12 @@ export default function TapFaucetRepair() {
           <h2 className="text-2xl md:text-3xl font-bold mb-6">Why Choose Chaudhary Plumbing Works?</h2>
           <ul className="space-y-4">
             {[
-              'Experienced plumber serving Basti, Uttar Pradesh, India',
+              'Experienced plumber serving Basti, Uttar Pradesh',
               'Same-day tap repair available 6 days a week',
               'Transparent pricing — know the cost before we start',
               'Quality parts for long-lasting repairs',
               'All types of taps and faucets handled',
-              'Trusted by hundreds of customers in Basti',
+              'Residential plumbing service across Basti and nearby areas',
             ].map((item, i) => (
               <li key={i} className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-green-400 flex-shrink-0 mt-1" />
@@ -139,10 +122,7 @@ export default function TapFaucetRepair() {
           </div>
         </section>
 
-        <p className="text-gray-500 text-center">
-          Need another plumbing service?{' '}
-          <Link to="/services" className="underline text-brand-navy font-semibold">View all plumbing services in Basti</Link>.
-        </p>
+        <RelatedServices currentPath={PAGE_PATH} />
       </div>
     </main>
   );

@@ -2,33 +2,33 @@ import { useEffect } from 'react';
 import { Users, Target, Shield } from 'lucide-react';
 import { BUSINESS } from '../data/business';
 import { useLanguage } from '../context/LanguageContext';
+import { updateSEO, buildBreadcrumbSchema } from '../utils/seo';
 
 const About = () => {
   const { t } = useLanguage();
-  // useEffect(() => {
-  //   document.title = `About Us | ${BUSINESS.name}`;
-  //   document.querySelector('meta[name="description"]')?.setAttribute('content', `Learn more about ${BUSINESS.name} and our commitment to quality plumbing services.`);
-  // }, []);
-
 
   useEffect(() => {
-    document.title =
-      `About ${BUSINESS.name} | Basti, Uttar Pradesh`;
-
-    let description = document.querySelector(
-      'meta[name="description"]'
-    );
-
-    if (!description) {
-      description = document.createElement('meta');
-      description.setAttribute('name', 'description');
-      document.head.appendChild(description);
-    }
-
-    description.setAttribute(
-      'content',
-      `Learn about ${BUSINESS.name}, a plumbing business serving customers in Basti, Uttar Pradesh. Explore our approach to plumbing services and customer support.`
-    );
+    const title = `About ${BUSINESS.name} | Plumber in Basti, Uttar Pradesh`;
+    const description = `Learn about ${BUSINESS.name} in Choangri, Naseebganj, Kohra, Basti, Uttar Pradesh. Residential plumbing repairs, bathroom fittings, and reliable customer service.`;
+    return updateSEO({
+      title,
+      description,
+      path: '/about',
+      keywords: 'about chaudhary plumbing works, plumber in basti uttar pradesh, residential plumbing services in basti',
+      schema: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'AboutPage',
+          name: title,
+          description,
+          url: `${BUSINESS.siteUrl}/about`,
+        },
+        buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'About', path: '/about' },
+        ]),
+      ],
+    });
   }, []);
 
   return (
@@ -43,7 +43,7 @@ const About = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
         <div className="flex flex-col lg:flex-row gap-16 items-center">
-
+          
           <div className="flex-1 space-y-6">
             <h2 className="text-3xl font-bold text-gray-900">{t('about.whoWeAre')}</h2>
             <p className="text-lg text-gray-600 leading-relaxed">
@@ -59,7 +59,18 @@ const About = () => {
 
           <div className="flex-1 w-full">
             <div className="relative rounded-2xl overflow-hidden shadow-xl aspect-[4/3]">
-              <img src="/images/realistic_about.png" alt="Professional Pipe Repair Work" className="w-full h-full object-cover" />
+              <picture>
+                <source srcSet="/images/webp/realistic_about.webp" type="image/webp" />
+                <img
+                  src="/images/realistic_about.png"
+                  alt="Pipe repair and residential plumbing work in Basti, Uttar Pradesh by Chaudhary Plumbing Works"
+                  width="1024"
+                  height="1024"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                />
+              </picture>
             </div>
           </div>
 
@@ -69,7 +80,7 @@ const About = () => {
       <div className="bg-gray-50 py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-
+            
             <div className="text-center p-6 space-y-4">
               <div className="w-16 h-16 mx-auto bg-brand-navy rounded-full flex items-center justify-center text-white shadow-md">
                 <Target className="w-8 h-8" />

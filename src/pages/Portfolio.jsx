@@ -3,34 +3,39 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ImageIcon } from 'lucide-react';
 import { BUSINESS } from '../data/business';
 import { useLanguage } from '../context/LanguageContext';
+import { updateSEO, buildBreadcrumbSchema } from '../utils/seo';
+
+const toWebpPath = (imagePath) =>
+  imagePath
+    .replace('/images/', '/images/webp/')
+    .replace(/\.(jpe?g|png)$/i, '.webp');
 
 const Portfolio = () => {
   const { t } = useLanguage();
-  // useEffect(() => {
-  //   document.title = `Our Work Portfolio | ${BUSINESS.name}`;
-  //   document.querySelector('meta[name="description"]')?.setAttribute('content', `Explore our gallery of completed plumbing projects by ${BUSINESS.name}.`);
-  // }, []);
-  
-useEffect(() => {
-  document.title =
-    `Plumbing Work Portfolio | ${BUSINESS.name}`;
 
-  let description = document.querySelector(
-    'meta[name="description"]'
-  );
-
-  if (!description) {
-    description = document.createElement('meta');
-    description.setAttribute('name', 'description');
-    document.head.appendChild(description);
-  }
-
-  description.setAttribute(
-    'content',
-    `Explore plumbing work and project photos featured by ${BUSINESS.name} in Basti, Uttar Pradesh. View our portfolio and contact us about your plumbing requirements.`
-  );
-}, []);
-
+  useEffect(() => {
+    const title = `Plumbing Work Portfolio in Basti | ${BUSINESS.name}`;
+    const description = `View completed bathroom fittings, sanitary installations, pipe repairs, and water tank plumbing projects by ${BUSINESS.name} in Basti, Uttar Pradesh.`;
+    return updateSEO({
+      title,
+      description,
+      path: '/portfolio',
+      keywords: 'plumbing portfolio basti, bathroom fitting work basti, sanitary installation basti uttar pradesh',
+      schema: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: title,
+          description,
+          url: `${BUSINESS.siteUrl}/portfolio`,
+        },
+        buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Portfolio', path: '/portfolio' },
+        ]),
+      ],
+    });
+  }, []);
 
   const categories = [
     {
@@ -103,13 +108,18 @@ useEffect(() => {
                 {category.images.map((img, idx) => (
                   <div key={idx} className="group relative rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 aspect-[4/3] bg-gray-200 border border-gray-200">
                     {img ? (
-                      <img 
-                        src={img} 
-                        alt={`${catTitle} work by plumber in Basti, Uttar Pradesh, India — Chaudhary Plumbing Works`}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        loading="lazy"
-                        decoding="async"
-                      />
+                      <picture>
+                        <source srcSet={toWebpPath(img)} type="image/webp" />
+                        <img 
+                          src={img} 
+                          alt={`${catTitle} project ${idx + 1} by plumber in Basti, Uttar Pradesh — Chaudhary Plumbing Works`}
+                          width="800"
+                          height="600"
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </picture>
                     ) : (
                       <div className="absolute inset-0 flex flex-col items-center justify-center text-gray-400 p-6 text-center bg-gray-100 group-hover:bg-gray-200 transition-colors">
                         <ImageIcon className="w-12 h-12 mb-3 opacity-50" />

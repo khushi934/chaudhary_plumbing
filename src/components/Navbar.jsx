@@ -4,7 +4,7 @@ import { Menu, X, Phone, MessageCircle } from 'lucide-react';
 import { BUSINESS } from '../data/business';
 import { useLanguage } from '../context/LanguageContext';
 import LanguageSwitcher from './LanguageSwitcher';
-import logo from '../assets/logo.jpg';
+import logo from '../assets/logo.webp';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -56,7 +56,10 @@ const Navbar = () => {
                     <div className="w-full h-full rounded-full overflow-hidden border-2 border-white">
                       <img
                         src={logo}
-                        alt="Chaudhary Plumbing Works"
+                        alt="Chaudhary Plumbing Works Logo"
+                        width="52"
+                        height="52"
+                        decoding="async"
                         className="w-full h-full object-cover"
                       />
                     </div>

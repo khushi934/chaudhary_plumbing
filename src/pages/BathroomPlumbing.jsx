@@ -2,55 +2,29 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, MessageCircle, CheckCircle2, ShowerHead, Wrench, Droplets } from 'lucide-react';
 import { BUSINESS } from '../data/business';
+import { updateSEO, buildServiceSchema } from '../utils/seo';
+import RelatedServices from '../components/RelatedServices';
+
+const PAGE_PATH = '/bathroom-plumbing-basti';
 
 export default function BathroomPlumbing() {
   useEffect(() => {
-    document.title = `Bathroom Plumbing in Basti, Uttar Pradesh | ${BUSINESS.name}`;
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', 'https://www.chaudharyplumbingworks.tech/bathroom-plumbing-basti');
-
-    let desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', `Expert bathroom plumbing installation & repair in Basti, Uttar Pradesh by ${BUSINESS.name}. We install showers, washbasins, geysers, flush tanks & all bathroom fittings. Call ${BUSINESS.phone}.`);
-
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', `Bathroom Plumbing in Basti | ${BUSINESS.name}`);
-    let ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute('content', 'https://www.chaudharyplumbingworks.tech/bathroom-plumbing-basti');
-
-    // Service-specific schema
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.id = 'service-schema';
-    script.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": "Bathroom Plumbing in Basti",
-      "provider": {
-        "@type": "Plumber",
-        "name": "Chaudhary Plumbing Works",
-        "telephone": BUSINESS.phone,
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Basti",
-          "addressRegion": "Uttar Pradesh",
-          "addressCountry": "IN"
-        }
-      },
-      "areaServed": { "@type": "City", "name": "Basti" },
-      "description": "Bathroom plumbing installation and repair services in Basti, Uttar Pradesh including shower fitting, washbasin installation, geyser fitting, flush tank repair, and complete bathroom plumbing."
+    const title = `Bathroom Fitting & Plumbing in Basti, Uttar Pradesh | ${BUSINESS.name}`;
+    const description = `Expert bathroom fitting and plumbing repair in Basti, Uttar Pradesh by ${BUSINESS.name}. Showers, washbasins, geysers, flush tanks & complete bathroom fixtures. Call ${BUSINESS.phone}.`;
+    return updateSEO({
+      title,
+      description,
+      path: PAGE_PATH,
+      keywords: 'bathroom fitting in basti, bathroom plumbing basti uttar pradesh, shower fitting basti, geyser installation basti',
+      schema: buildServiceSchema({
+        name: 'Bathroom Fitting and Plumbing in Basti, Uttar Pradesh',
+        description,
+        path: PAGE_PATH,
+      }),
     });
-    const old = document.getElementById('service-schema');
-    if (old) old.remove();
-    document.head.appendChild(script);
-
-    return () => {
-      const s = document.getElementById('service-schema');
-      if (s) s.remove();
-    };
   }, []);
 
-  const whatsappUrl = `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent('Hello, I need help with bathroom plumbing in Basti, Uttar Pradesh, India.')}`;
+  const whatsappUrl = `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent('Hello, I need help with bathroom plumbing in Basti, Uttar Pradesh.')}`;
 
   const services = [
     { icon: <ShowerHead className="w-6 h-6 text-blue-500" />, title: 'Shower & Mixer Fitting', desc: 'Installation and repair of shower systems, mixer taps, and overhead showers.' },
@@ -74,11 +48,11 @@ export default function BathroomPlumbing() {
             <span className="text-gray-300">Bathroom Plumbing</span>
           </nav>
           <h1 className="text-3xl md:text-5xl font-bold mb-4">
-            Bathroom Plumbing in Basti, Uttar Pradesh, India
+            Bathroom Fitting &amp; Plumbing in Basti, Uttar Pradesh
           </h1>
           <p className="text-lg text-gray-300 max-w-2xl mx-auto">
             Complete bathroom plumbing installation and repair services in Basti.
-            From shower fitting to geyser installation — we do it all.
+            From shower fitting to geyser installation — we handle every fixture.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
             <a href={`tel:${BUSINESS.phone}`} className="inline-flex justify-center items-center gap-2 rounded-lg bg-white text-brand-navy font-bold px-8 py-3 text-lg hover:bg-gray-100 transition-all">
@@ -98,13 +72,13 @@ export default function BathroomPlumbing() {
             Expert Bathroom Plumbing Services in Basti
           </h2>
           <p className="text-lg text-gray-700 leading-relaxed mb-4">
-            Chaudhary Plumbing Works provides professional bathroom plumbing installation and repair services across Basti, Uttar Pradesh, India.
+            Chaudhary Plumbing Works provides professional bathroom fitting and plumbing repair services across Basti, Uttar Pradesh.
             Whether you are setting up a new bathroom or need repairs to existing fittings, our experienced team ensures quality workmanship.
-            We serve UIT Sector 3, Chopanki, Tapukara, Khushkhera and all areas of Basti.
+            From {BUSINESS.streetAddress}, we serve customers across Basti and surrounding areas.
           </p>
           <p className="text-lg text-gray-700 leading-relaxed">
-            From simple tap replacement to full bathroom plumbing for new homes, we handle every job with care and transparency.
-            No hidden charges. Fast response. Trusted by hundreds of families in Basti.
+            From simple tap replacement to full bathroom plumbing for new homes, we handle every job with care and clear communication.
+            No hidden charges and prompt local support across Basti.
           </p>
         </section>
 
@@ -131,12 +105,12 @@ export default function BathroomPlumbing() {
           <h2 className="text-2xl md:text-3xl font-bold mb-6">Why Choose Chaudhary Plumbing Works?</h2>
           <ul className="space-y-4">
             {[
-              'Experienced bathroom plumber based in Basti, Uttar Pradesh, India',
+              'Experienced bathroom plumber based in Basti, Uttar Pradesh',
               'Fast response — available 6 days a week',
               'Transparent pricing — no hidden charges',
               'Quality fittings and durable installation',
               'Both new installation and repair work',
-              'Trusted by hundreds of customers across Basti',
+              'Serving homeowners and properties across Basti',
             ].map((item, i) => (
               <li key={i} className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-green-400 flex-shrink-0 mt-1" />
@@ -149,7 +123,7 @@ export default function BathroomPlumbing() {
         {/* CTA */}
         <section className="text-center mb-12">
           <h2 className="text-2xl font-bold text-brand-navy mb-3">Need Bathroom Plumbing in Basti?</h2>
-          <p className="text-gray-600 mb-6 text-lg">Contact us now for fast, reliable bathroom plumbing services across Basti and nearby areas.</p>
+          <p className="text-gray-600 mb-6 text-lg">Contact us now for reliable bathroom fitting and plumbing services across Basti, Uttar Pradesh.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={`tel:${BUSINESS.phone}`} className="inline-flex justify-center items-center gap-2 rounded-lg bg-brand-navy text-white font-bold px-8 py-4 text-lg hover:bg-opacity-90 transition-all">
               <Phone className="w-5 h-5" /> Call {BUSINESS.phone}
@@ -160,12 +134,7 @@ export default function BathroomPlumbing() {
           </div>
         </section>
 
-        <p className="text-gray-500 text-center">
-          Need another plumbing service?{' '}
-          <Link to="/services" className="underline text-brand-navy font-semibold">
-            View all plumbing services in Basti
-          </Link>.
-        </p>
+        <RelatedServices currentPath={PAGE_PATH} />
       </div>
     </main>
   );

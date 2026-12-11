@@ -1,22 +1,13 @@
 import { Link } from 'react-router-dom';
 import { Phone, MapPin, Mail } from 'lucide-react';
 import { BUSINESS } from '../data/business';
+import { SERVICE_ROUTES } from '../data/services';
 import { useLanguage } from '../context/LanguageContext';
-import logo from '../assets/logo.jpg';
+import logo from '../assets/logo.webp';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
   const { t } = useLanguage();
-
-  const serviceLinks = [
-    { label: 'Pipe Leakage Repair', to: '/pipe-leakage-repair-basti' },
-    { label: 'Bathroom Plumbing', to: '/bathroom-plumbing-basti' },
-    { label: 'Tap & Faucet Repair', to: '/tap-repair-basti' },
-    { label: 'Drainage Repair', to: '/drainage-repair-basti' },
-    { label: 'Water Tank Plumbing', to: '/water-tank-plumbing-basti' },
-    { label: 'Sanitary Fitting', to: '/sanitary-fitting-basti' },
-    { label: 'General Maintenance', to: '/general-plumbing-maintenance-basti' },
-  ];
 
   return (
     <footer className="bg-brand-navy text-white pb-20 md:pb-8 pt-12">
@@ -32,6 +23,10 @@ const Footer = () => {
                     <img
                       src={logo}
                       alt="Chaudhary Plumbing Works Logo"
+                      width="56"
+                      height="56"
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -44,7 +39,7 @@ const Footer = () => {
               </div>
             </Link>
             <p className="text-gray-300 text-sm leading-relaxed">
-              Professional plumber in Basti, Uttar Pradesh, India. Serving Rudhauli, Dasia, Puraina, Gaura,Hanumanganj &amp; surrounding areas.
+              Professional plumber in Basti, Uttar Pradesh, India. Serving Choangri, Naseebganj, Kohra &amp; surrounding areas.
             </p>
           </div>
 
@@ -52,7 +47,7 @@ const Footer = () => {
           <div>
             <h3 className="font-semibold text-lg mb-4 text-white">{t('footer.quickLinks')}</h3>
             <ul className="space-y-2">
-              <li><Link to="/" className="text-gray-300 hover:text-white transition-colors text-sm">Home</Link></li>
+              <li><Link to="/" className="text-gray-300 hover:text-white transition-colors text-sm">{t('nav.home')}</Link></li>
               <li><Link to="/about" className="text-gray-300 hover:text-white transition-colors text-sm">{t('nav.about')}</Link></li>
               <li><Link to="/services" className="text-gray-300 hover:text-white transition-colors text-sm">{t('nav.services')}</Link></li>
               <li><Link to="/portfolio" className="text-gray-300 hover:text-white transition-colors text-sm">{t('nav.portfolio')}</Link></li>
@@ -64,9 +59,9 @@ const Footer = () => {
           <div>
             <h3 className="font-semibold text-lg mb-4 text-white">Our Services in Basti</h3>
             <ul className="space-y-2">
-              {serviceLinks.map((s) => (
-                <li key={s.to}>
-                  <Link to={s.to} className="text-gray-300 hover:text-white transition-colors text-sm">
+              {SERVICE_ROUTES.map((s) => (
+                <li key={s.path}>
+                  <Link to={s.path} className="text-gray-300 hover:text-white transition-colors text-sm">
                     {s.label}
                   </Link>
                 </li>

@@ -2,45 +2,29 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, MessageCircle, CheckCircle2, Wrench, Settings, ShieldCheck } from 'lucide-react';
 import { BUSINESS } from '../data/business';
+import { updateSEO, buildServiceSchema } from '../utils/seo';
+import RelatedServices from '../components/RelatedServices';
+
+const PAGE_PATH = '/general-plumbing-maintenance-basti';
 
 export default function GeneralMaintenance() {
   useEffect(() => {
-    document.title = `General Plumbing Maintenance in Basti, Uttar Pradesh | ${BUSINESS.name}`;
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', 'https://www.chaudharyplumbingworks.tech/general-plumbing-maintenance-basti');
-
-    let desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', `Routine plumbing maintenance services in Basti, Uttar Pradesh by ${BUSINESS.name}. Regular inspections, preventive repairs, plumbing check-ups to avoid costly breakdowns. Call ${BUSINESS.phone}.`);
-
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', `General Plumbing Maintenance in Basti | ${BUSINESS.name}`);
-    let ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute('content', 'https://www.chaudharyplumbingworks.tech/general-plumbing-maintenance-basti');
-
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.id = 'service-schema';
-    script.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": "General Plumbing Maintenance in Basti",
-      "provider": {
-        "@type": "Plumber",
-        "name": "Chaudhary Plumbing Works",
-        "telephone": BUSINESS.phone,
-        "address": { "@type": "PostalAddress", "addressLocality": "Basti", "addressRegion": "Uttar Pradesh", "addressCountry": "IN" }
-      },
-      "areaServed": { "@type": "City", "name": "Basti" },
-      "description": "General plumbing maintenance and inspection services in Basti, Uttar Pradesh. Preventive check-ups to identify leaks, worn fittings and plumbing issues before they become expensive."
+    const title = `General Plumbing Maintenance in Basti, Uttar Pradesh | ${BUSINESS.name}`;
+    const description = `Routine residential plumbing maintenance and inspections in Basti, Uttar Pradesh by ${BUSINESS.name}. Preventive leak checks & plumbing check-ups. Call ${BUSINESS.phone}.`;
+    return updateSEO({
+      title,
+      description,
+      path: PAGE_PATH,
+      keywords: 'residential plumbing services in basti, plumbing maintenance basti uttar pradesh, plumber in basti',
+      schema: buildServiceSchema({
+        name: 'General Plumbing Maintenance in Basti, Uttar Pradesh',
+        description,
+        path: PAGE_PATH,
+      }),
     });
-    const old = document.getElementById('service-schema');
-    if (old) old.remove();
-    document.head.appendChild(script);
-    return () => { const s = document.getElementById('service-schema'); if (s) s.remove(); };
   }, []);
 
-  const whatsappUrl = `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent('Hello, I need general plumbing maintenance in Basti, Uttar Pradesh, India.')}`;
+  const whatsappUrl = `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent('Hello, I need general plumbing maintenance in Basti, Uttar Pradesh.')}`;
 
   const services = [
     { icon: <ShieldCheck className="w-6 h-6 text-green-600" />, title: 'Full Plumbing Inspection', desc: 'A thorough check of all water supply pipes, joints, valves, and fixtures in your home or property.' },
@@ -63,10 +47,10 @@ export default function GeneralMaintenance() {
             <span className="text-gray-300">General Maintenance</span>
           </nav>
           <h1 className="text-3xl md:text-5xl font-bold mb-4">
-            General Plumbing Maintenance in Basti, Uttar Pradesh, India
+            General Plumbing Maintenance in Basti, Uttar Pradesh
           </h1>
           <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-            Regular plumbing maintenance and inspections in Basti — prevent costly breakdowns before they happen.
+            Regular residential plumbing maintenance and inspections in Basti — prevent costly breakdowns before they happen.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
             <a href={`tel:${BUSINESS.phone}`} className="inline-flex justify-center items-center gap-2 rounded-lg bg-white text-brand-navy font-bold px-8 py-3 text-lg hover:bg-gray-100 transition-all">
@@ -86,11 +70,11 @@ export default function GeneralMaintenance() {
           </h2>
           <p className="text-lg text-gray-700 leading-relaxed mb-4">
             Preventive plumbing maintenance is the best way to avoid expensive emergency repairs.
-            Chaudhary Plumbing Works provides professional plumbing inspection and maintenance services across Basti, Uttar Pradesh, India.
+            Chaudhary Plumbing Works provides professional plumbing inspection and maintenance services across Basti, Uttar Pradesh.
             A routine check-up can identify small leaks, worn valves, and weak pipe joints before they cause serious water damage.
           </p>
           <p className="text-lg text-gray-700 leading-relaxed">
-            We serve residential homes, commercial properties, and industrial premises in Saltauwa,Walterganj,Hanumanganj,Dasia,Bhanpur,Basti,Gaura,Puraina,Rudhauli and all areas of Basti.
+            Based at {BUSINESS.streetAddress}, we serve residential homes, commercial properties, and buildings across Basti and surrounding areas.
           </p>
         </section>
 
@@ -114,7 +98,7 @@ export default function GeneralMaintenance() {
               'Catch problems early — save money on repairs',
               'Detailed findings and honest recommendations',
               'Available for both residential and commercial properties',
-              'Flexible scheduling across Basti',
+              'Flexible scheduling across Basti, Uttar Pradesh',
               'Transparent, upfront pricing',
             ].map((item, i) => (
               <li key={i} className="flex items-start gap-3">
@@ -138,10 +122,7 @@ export default function GeneralMaintenance() {
           </div>
         </section>
 
-        <p className="text-gray-500 text-center">
-          Need another plumbing service?{' '}
-          <Link to="/services" className="underline text-brand-navy font-semibold">View all plumbing services in Basti</Link>.
-        </p>
+        <RelatedServices currentPath={PAGE_PATH} />
       </div>
     </main>
   );

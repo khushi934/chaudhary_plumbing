@@ -16,8 +16,8 @@ export const en = {
     rights: 'All rights reserved.'
   },
   home: {
-    title: 'Reliable Plumbing Solutions for Your Home',
-    subtitle: 'From leaking pipes to bathroom fittings, get in touch with Chaudhary Plumbing Works for all your necessary plumbing needs.',
+    title: 'Reliable Plumbing Services in Basti, Uttar Pradesh',
+    subtitle: 'From leaking pipes to bathroom fittings, get in touch with Chaudhary Plumbing Works for all your residential plumbing needs in Basti.',
     callNow: 'Call Now',
     whatsappUs: 'WhatsApp Us',
     exploreServices: 'Explore Our Services',
@@ -44,9 +44,9 @@ export const en = {
   },
   about: {
     title: 'About Us',
-    subtitle: 'Learn more about Chaudhary Plumbing Works and our commitment to quality plumbing services.',
+    subtitle: 'Learn more about Chaudhary Plumbing Works and our commitment to quality plumbing services in Basti, Uttar Pradesh.',
     whoWeAre: 'Who We Are',
-    p1: 'Chaudhary Plumbing Works is a dedicated local plumbing service provider. We specialize in residential plumbing solutions, from minor repairs and maintenance to full-scale installations.',
+    p1: 'Chaudhary Plumbing Works is a dedicated local plumbing service provider based in Choangri, Naseebganj, Kohra, Basti, Uttar Pradesh. We specialize in residential plumbing solutions, from minor repairs and maintenance to full-scale installations.',
     p2: 'Our approach to customer service is simple: be reliable, communicate clearly, and perform the job to the highest standard.',
     p3: "We understand that plumbing issues can be stressful. That's why we emphasize prompt response times and direct communication so you always know what to expect. Quality workmanship is the cornerstone of our business, ensuring that every faucet we install and every pipe we repair stands the test of time.",
     whatWeDo: 'What We Do',

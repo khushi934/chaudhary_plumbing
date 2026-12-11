@@ -2,45 +2,29 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, MessageCircle, CheckCircle2, Droplets, AlertTriangle, Activity } from 'lucide-react';
 import { BUSINESS } from '../data/business';
+import { updateSEO, buildServiceSchema } from '../utils/seo';
+import RelatedServices from '../components/RelatedServices';
+
+const PAGE_PATH = '/drainage-repair-basti';
 
 export default function DrainageRepair() {
   useEffect(() => {
-    document.title = `Drainage Repair in Basti, Uttar Pradesh | ${BUSINESS.name}`;
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', 'https://www.chaudharyplumbingworks.tech/drainage-repair-basti');
-
-    let desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', `Expert drainage repair and blocked drain services in Basti, Uttar Pradesh by ${BUSINESS.name}. We clear blocked drains, fix drainage pipes & restore water flow. Call ${BUSINESS.phone}.`);
-
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', `Drainage Repair in Basti | ${BUSINESS.name}`);
-    let ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute('content', 'https://www.chaudharyplumbingworks.tech/drainage-repair-basti');
-
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.id = 'service-schema';
-    script.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": "Drainage Repair in Basti",
-      "provider": {
-        "@type": "Plumber",
-        "name": "Chaudhary Plumbing Works",
-        "telephone": BUSINESS.phone,
-        "address": { "@type": "PostalAddress", "addressLocality": "Basti", "addressRegion": "Uttar Pradesh", "addressCountry": "IN" }
-      },
-      "areaServed": { "@type": "City", "name": "Basti" },
-      "description": "Drainage repair and blocked drain clearing services in Bhiwadi, Rajasthan. We fix blocked kitchen drains, bathroom drains, and main drainage line issues."
+    const title = `Drainage Repair in Basti, Uttar Pradesh | ${BUSINESS.name}`;
+    const description = `Expert drainage repair and blocked drain clearing in Basti, Uttar Pradesh by ${BUSINESS.name}. Fixing blocked kitchen drains, bathroom drains & main drainage pipes. Call ${BUSINESS.phone}.`;
+    return updateSEO({
+      title,
+      description,
+      path: PAGE_PATH,
+      keywords: 'drainage repair in basti, blocked drain cleaning basti uttar pradesh, drain pipe repair basti',
+      schema: buildServiceSchema({
+        name: 'Drainage Repair in Basti, Uttar Pradesh',
+        description,
+        path: PAGE_PATH,
+      }),
     });
-    const old = document.getElementById('service-schema');
-    if (old) old.remove();
-    document.head.appendChild(script);
-    return () => { const s = document.getElementById('service-schema'); if (s) s.remove(); };
   }, []);
 
-  const whatsappUrl = `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent('Hello, I need drainage repair in Basti, Uttar Pradesh, India.')}`;
+  const whatsappUrl = `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent('Hello, I need drainage repair in Basti, Uttar Pradesh.')}`;
 
   const problems = [
     { icon: <Droplets className="w-6 h-6 text-blue-500" />, title: 'Blocked Kitchen Drain', desc: 'Clearing grease, food debris and blockages from kitchen sink drains quickly.' },
@@ -63,7 +47,7 @@ export default function DrainageRepair() {
             <span className="text-gray-300">Drainage Repair</span>
           </nav>
           <h1 className="text-3xl md:text-5xl font-bold mb-4">
-            Drainage Repair in Basti, Uttar Pradesh, India
+            Drainage Repair in Basti, Uttar Pradesh
           </h1>
           <p className="text-lg text-gray-300 max-w-2xl mx-auto">
             Blocked drain? Slow drainage? Chaudhary Plumbing Works provides fast drainage repair and drain clearing services in Basti.
@@ -86,8 +70,7 @@ export default function DrainageRepair() {
           </h2>
           <p className="text-lg text-gray-700 leading-relaxed mb-4">
             A blocked or slow drain can quickly escalate from a minor inconvenience to a serious problem.
-            Chaudhary Plumbing Works provides reliable drainage repair services across Basti, Uttar Pradesh, India including
-            UIT Sector 3, Chopanki, Tapukara, and Khushkhera. We diagnose the root cause and provide lasting solutions.
+            Chaudhary Plumbing Works provides reliable drainage repair services across Basti, Uttar Pradesh, serving homes near {BUSINESS.streetAddress} and surrounding areas. We diagnose the root cause and provide lasting solutions.
           </p>
           <p className="text-lg text-gray-700 leading-relaxed">
             Whether it's a blocked kitchen sink, a slow bathroom drain, or a broken drainage pipe causing water logging,
@@ -111,7 +94,7 @@ export default function DrainageRepair() {
           <h2 className="text-2xl md:text-3xl font-bold mb-6">Why Choose Chaudhary Plumbing Works?</h2>
           <ul className="space-y-4">
             {[
-              'Experienced drainage specialist in Basti, Uttar Pradesh, India',
+              'Experienced drainage specialist in Basti, Uttar Pradesh',
               'Fast response for blocked drain emergencies',
               'Complete drain inspection and root cause diagnosis',
               'Quality pipe repair for lasting results',
@@ -139,10 +122,7 @@ export default function DrainageRepair() {
           </div>
         </section>
 
-        <p className="text-gray-500 text-center">
-          Need another plumbing service?{' '}
-          <Link to="/services" className="underline text-brand-navy font-semibold">View all plumbing services in Basti</Link>.
-        </p>
+        <RelatedServices currentPath={PAGE_PATH} />
       </div>
     </main>
   );

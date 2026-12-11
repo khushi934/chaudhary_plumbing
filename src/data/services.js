@@ -1,60 +1,72 @@
+export const SERVICE_ROUTES = [
+  { id: "pipe-leakage", label: "Pipe Leakage Repair", path: "/pipe-leakage-repair-basti" },
+  { id: "bathroom-plumbing", label: "Bathroom Plumbing", path: "/bathroom-plumbing-basti" },
+  { id: "tap-faucet", label: "Tap & Faucet Repair", path: "/tap-repair-basti" },
+  { id: "drainage-repair", label: "Drainage Repair", path: "/drainage-repair-basti" },
+  { id: "water-tank", label: "Water Tank Plumbing", path: "/water-tank-plumbing-basti" },
+  { id: "sanitary-fitting", label: "Sanitary Fitting", path: "/sanitary-fitting-basti" },
+  { id: "general-maintenance", label: "General Maintenance", path: "/general-plumbing-maintenance-basti" },
+];
 
+export const SERVICE_PAGE_MAP = Object.fromEntries(
+  SERVICE_ROUTES.map((item) => [item.id, item.path])
+);
 
 export const SERVICES = [
   {
     id: "plumbing-repair",
     title: "Plumbing Repair",
     description:
-      "Residential plumbing repair services for leaking pipes, damaged fittings, and common plumbing problems in Basti, Uttar Pradesh, India.",
+      "Residential plumbing repair services for leaking pipes, damaged fittings, and water pipeline issues in Basti, Uttar Pradesh.",
     icon: "Wrench"
   },
   {
     id: "pipe-leakage",
     title: "Pipe Leakage Repair",
     description:
-      "Pipe leakage inspection and repair to help prevent water damage and water wastage in homes and properties in Basti.",
+      "Pipe leakage inspection and water pipeline repair to prevent damp walls and water wastage in homes across Basti, Uttar Pradesh.",
     icon: "Droplets"
   },
   {
     id: "bathroom-plumbing",
     title: "Bathroom Plumbing",
     description:
-      "Bathroom plumbing installation and repair, including plumbing connections and fixtures for homes in Basti.",
+      "Bathroom fitting, installation, and plumbing repair including showers, mixers, geysers, and fixtures for homes in Basti.",
     icon: "ShowerHead"
   },
   {
     id: "tap-faucet",
     title: "Tap and Faucet Repair",
     description:
-      "Repair dripping taps, replace faulty faucets, and address common tap and water-flow problems in Basti.",
+      "Tap repair in Basti for dripping taps, faulty faucets, mixer cartridges, and low water flow issues.",
     icon: "Wrench"
   },
   {
     id: "sanitary-fitting",
     title: "Sanitary Fitting & Installation",
     description:
-      "Installation and replacement of washbasins, toilets, and other sanitary fittings for residential properties in Basti.",
+      "Installation and replacement of washbasins, commodes, flush tanks, and sanitary fittings for residential properties in Basti.",
     icon: "Bath"
   },
   {
     id: "water-tank",
     title: "Water Tank Plumbing",
     description:
-      "Water tank plumbing, installation, and maintenance services for overhead and underground tanks in Basti.",
+      "Overhead and underground water tank plumbing, pipeline connections, and ball valve repair in Basti, Uttar Pradesh.",
     icon: "Container"
   },
   {
     id: "drainage-repair",
     title: "Drainage Repair",
     description:
-      "Drainage repair and blocked-drain troubleshooting to help restore proper water flow in properties in Basti.",
+      "Drainage repair in Basti for blocked kitchen sinks, bathroom drains, and main drainage pipe clearing.",
     icon: "Activity"
   },
   {
     id: "general-maintenance",
     title: "General Plumbing Maintenance",
     description:
-      "Routine plumbing inspections and maintenance to help identify leaks, worn fittings, and other common plumbing issues in Basti.",
+      "Routine residential plumbing maintenance and inspections to detect leaks and worn fittings early in Basti.",
     icon: "Tool"
   }
 ];

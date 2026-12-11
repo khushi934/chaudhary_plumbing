@@ -1,44 +1,37 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Phone, MessageCircle, CheckCircle2, ShieldCheck, Wrench, Droplets, ShowerHead, Users, Star, ChevronDown, ChevronUp } from 'lucide-react';
+import { ArrowRight, Phone, MessageCircle, CheckCircle2, ShieldCheck, Wrench, Droplets, ShowerHead, Users, ChevronDown, ChevronUp } from 'lucide-react';
 import { BUSINESS } from '../data/business';
-import { SERVICES } from '../data/services';
+import { SERVICES, SERVICE_PAGE_MAP } from '../data/services';
 import { useLanguage } from '../context/LanguageContext';
+import { updateSEO } from '../utils/seo';
 
 // --- FAQ Data ---
 const faqs = [
   {
-    q: 'How much does a plumber cost in Basti?',
-    a: 'Plumbing service charges in Basti typically start from ₹200–₹500 for small repairs like tap fixing. Pipe leakage, bathroom fitting, or water tank work may cost more depending on the scope. We provide transparent pricing with no hidden charges. Call us for a free estimate.'
+    q: 'How much does a plumber cost in Basti, Uttar Pradesh?',
+    a: `Plumbing charges in Basti depend on the type of repair or installation, such as tap repair, pipe leakage fixing, bathroom fitting, or water tank work. Chaudhary Plumbing Works provides clear, upfront estimates before starting work. Call ${BUSINESS.phone} for a free estimate.`
   },
   {
-    q: 'Do you provide emergency plumbing services in Basti?',
-    a: 'Yes! We provide fast-response plumbing services in Basti, available 6 days a week (Sun–Mon, Wed–Sat: 8 AM–8 PM; Tue: 8 AM–4 PM). For urgent problems like burst pipes, call us immediately.'
+    q: 'Do you provide urgent plumbing services in Basti?',
+    a: `Yes, we provide prompt plumbing services in Basti, available 6 days a week (${BUSINESS.businessHours}). For urgent issues like burst pipes or active water leaks, call ${BUSINESS.phone} directly.`
   },
   {
-    q: 'Which areas do you serve near Basti?',
-    a: 'We serve Basti and surrounding areas including Saltauwa,Walterganj,Hanumanganj,Gaura,Dasia,Bhanpur,Puraina,Rudhauli,and all areas of Basti.'
+    q: 'Which areas do you serve in Basti?',
+    a: `We are based in ${BUSINESS.streetAddress}, Basti, Uttar Pradesh (${BUSINESS.postalCode}) and serve residential homes and properties across Basti and surrounding areas.`
   },
   {
-    q: 'Do you fix bathroom fittings in Basti?',
-    a: 'Yes, we provide complete bathroom plumbing services including shower fitting, washbasin installation, geyser installation, flush tank repair, and tap replacement across Basti.'
+    q: 'Do you install and repair bathroom fittings in Basti?',
+    a: 'Yes, we provide complete bathroom fitting and plumbing services in Basti, including shower installation, mixer taps, washbasins, geysers, flush tanks, and commode fittings.'
   },
   {
-    q: 'How do I contact a plumber in Basti?',
-    a: `Call or WhatsApp ${BUSINESS.phone}. We respond quickly and are available across all of Basti and surrounding areas.`
+    q: 'How can I contact Chaudhary Plumbing Works in Basti?',
+    a: `You can call or WhatsApp ${BUSINESS.phone} directly for quick plumbing support in Basti, Uttar Pradesh.`
   },
   {
-    q: 'Do you repair pipe leakages in concealed pipes?',
-    a: 'Yes, we use proper leak detection methods to locate and repair leaks in concealed and underground pipes in Basti homes and buildings.'
+    q: 'Do you repair concealed and water pipeline leakages?',
+    a: 'Yes, we inspect and repair leaking supply pipes, concealed wall leakages, bathroom pipe leaks, and underground water pipeline issues in Basti.'
   }
-];
-
-// --- Reviews Data ---
-const reviews = [
-  { name: 'Rajesh Kumar', location: 'UIT Sector 3, Basti', rating: 5, text: 'Excellent service! Fixed our pipe leakage quickly. Very professional and honest pricing. Highly recommended for anyone in Basti needing a reliable plumber.' },
-  { name: 'Sunita Sharma', location: 'Chopanki, Basti', rating: 5, text: 'Best plumber in Basti! Installed all our bathroom fittings in our new home. Very clean work and completed on time. Will definitely call again.' },
-  { name: 'Mohit Agarwal', location: 'Tapukara, Basti', rating: 5, text: 'Very reliable. Had a dripping tap issue and they came the same day. Fair charges and the problem was fixed permanently. Good work!' },
-  { name: 'Priya Singh', location: 'Khushkhera, Basti', rating: 5, text: 'Water tank connection and ball valve replacement done perfectly. No hidden charges, good quality work. Definitely the go-to plumber in Basti.' },
 ];
 
 // --- FAQ Item Component ---
@@ -67,23 +60,15 @@ const Home = () => {
   const { t } = useLanguage();
 
   useEffect(() => {
-    document.title = `Plumber in Basti, Uttar Pradesh | ${BUSINESS.name}`;
-
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', `Looking for a plumber in Bhiwadi, Rajasthan? ${BUSINESS.name} offers pipe leakage repair, bathroom fitting, tap repair & all plumbing services. Call now!`);
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', 'https://www.chaudharyplumbingworks.tech/');
-
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', `Plumber in Basti, Uttar Pradesh | ${BUSINESS.name}`);
-    let ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', `Need a plumber in Basti? ${BUSINESS.name} offers reliable pipe repair, bathroom fitting & all plumbing services. Call or WhatsApp us today!`);
-    let ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute('content', 'https://www.chaudharyplumbingworks.tech/');
+    return updateSEO({
+      title: `Plumber in Basti, Uttar Pradesh | ${BUSINESS.name}`,
+      description: `Looking for a reliable plumber in Basti, Uttar Pradesh? ${BUSINESS.name} offers pipe leakage repair, bathroom fitting, tap repair, drainage & water pipeline services. Call ${BUSINESS.phone}.`,
+      path: '/',
+      keywords: 'plumber in basti uttar pradesh, plumbing services in basti, best plumbing services in basti, pipe leakage repair in basti, bathroom fitting in basti, tap repair in basti, water pipeline repair in basti, drainage repair in basti, residential plumbing services in basti',
+    });
   }, []);
 
-  const whatsappUrl = `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent("Hello, I need a plumber.")}`;
+  const whatsappUrl = `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent("Hello, I need a plumber in Basti.")}`;
   const highlightedServices = SERVICES.slice(0, 4);
 
   const getIcon = (iconName) => {
@@ -93,17 +78,6 @@ const Home = () => {
       case 'ShowerHead': return <ShowerHead className="w-8 h-8 text-brand-navy" />;
       default: return <Wrench className="w-8 h-8 text-brand-navy" />;
     }
-  };
-
-  // Map service id to their dedicated page
-  const servicePageMap = {
-    'pipe-leakage': '/pipe-leakage-repair-basti',
-    'bathroom-plumbing': '/bathroom-plumbing-basti',
-    'tap-faucet': '/tap-repair-basti',
-    'sanitary-fitting': '/sanitary-fitting-basti',
-    'water-tank': '/water-tank-plumbing-basti',
-    'drainage-repair': '/drainage-repair-basti',
-    'general-maintenance': '/general-plumbing-maintenance-basti',
   };
 
   return (
@@ -120,11 +94,11 @@ const Home = () => {
                 {t('home.subtitle')}
               </p>
 
-              {/* Local SEO text for Google crawlers */}
+              {/* Local SEO text for screen readers & search engines */}
               <p className="sr-only">
-                Chaudhary Plumbing Works is a professional plumber in Basti, Uttar Pradesh, Saltauwa,Hanumanganj,Gaura,Dasia,Bhanpur,Puraina,Rudhauli,other areas of Basti. We specialize in pipe leakage repair, 
-                bathroom fitting, tap repair, geyser installation, drainage repair, and water tank services. 
-                Call us on {BUSINESS.phone} for fast, reliable plumbing services in Basti.
+                Chaudhary Plumbing Works is a professional plumber in Basti, Uttar Pradesh, India located at {BUSINESS.streetAddress}, Basti ({BUSINESS.postalCode}).
+                We specialize in pipe leakage repair, bathroom fitting, tap repair, geyser installation, drainage repair, water pipeline repair, and water tank services.
+                Call us on {BUSINESS.phone} for residential plumbing services in Basti.
               </p>
               
               <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 pt-4">
@@ -159,9 +133,10 @@ const Home = () => {
               <div className="relative rounded-2xl overflow-hidden shadow-2xl group border-4 border-white bg-gray-100">
                 <img
                   src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80"
-                  alt="Professional Plumbing Services in Basti, Uttar Pradesh, India by Chaudhary Plumbing Works"
+                  alt="Plumber in Basti, Uttar Pradesh — Bathroom and residential plumbing work by Chaudhary Plumbing Works"
                   className="w-full h-full object-cover aspect-[4/3] transform transition-transform duration-700 group-hover:scale-105"
-                  fetchpriority="high"
+                  fetchPriority="high"
+                  decoding="async"
                   width="800"
                   height="600"
                 />
@@ -204,7 +179,7 @@ const Home = () => {
             {highlightedServices.map((service) => (
               <Link
                 key={service.id} 
-                to={servicePageMap[service.id] || '/services'}
+                to={SERVICE_PAGE_MAP[service.id] || '/services'}
                 className="bg-gray-50 rounded-xl p-8 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-gray-100 group"
               >
                 <div className="w-16 h-16 bg-white rounded-lg flex items-center justify-center shadow-sm mb-6 group-hover:scale-110 transition-transform">
@@ -290,50 +265,17 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ⭐ Customer Reviews Section */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14">
-            <h2 className="text-3xl md:text-4xl font-bold text-brand-navy mb-4">
-              What Our Customers in Basti Say
-            </h2>
-            <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-              Hundreds of happy customers across Basti trust Chaudhary Plumbing Works for all their plumbing needs.
-            </p>
-            <div className="flex items-center justify-center gap-2 mt-4">
-              {[1,2,3,4,5].map(s => <Star key={s} className="w-6 h-6 text-yellow-400 fill-current" />)}
-              <span className="text-gray-700 font-bold text-lg ml-1">4.9 / 5</span>
-              <span className="text-gray-500 text-sm ml-1">(47 reviews)</span>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {reviews.map((r, i) => (
-              <div key={i} className="bg-gray-50 border border-gray-100 rounded-2xl p-6 flex flex-col gap-4 hover:shadow-lg transition-shadow">
-                <div className="flex gap-1">
-                  {[1,2,3,4,5].map(s => <Star key={s} className="w-4 h-4 text-yellow-400 fill-current" />)}
-                </div>
-                <p className="text-gray-700 text-sm leading-relaxed flex-grow">"{r.text}"</p>
-                <div>
-                  <p className="font-bold text-gray-900">{r.name}</p>
-                  <p className="text-gray-500 text-xs">{r.location}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Local Areas Served — important for local SEO */}
+      {/* Local Areas Served — Basti, Uttar Pradesh */}
       <section className="py-12 bg-gray-50 border-t border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-2xl md:text-3xl font-bold text-brand-navy mb-4">
-            Plumbing Services Near You in Basti
+            Plumbing Services Near You in Basti, Uttar Pradesh
           </h2>
           <p className="text-gray-600 text-lg mb-6 max-w-3xl mx-auto">
-            We serve customers across Basti and surrounding areas including Saltauwa,Hanumanganj,Gaura,Dasia,Bhanpur,Rudhauli. Fast response, honest pricing.
+            Based at {BUSINESS.streetAddress}, Basti ({BUSINESS.postalCode}), we serve residential homes and properties across Basti and surrounding areas in Uttar Pradesh.
           </p>
           <div className="flex flex-wrap justify-center gap-3 text-sm">
-            {['Saltauwa', 'Hanumanganj', 'Dasia', 'Gaura', 'Bhanpur', 'Basti Industrial Area', 'Rudhauli', 'other areas of basti'].map(area => (
+            {['Basti', 'Choangri', 'Naseebganj', 'Kohra', 'Uttar Pradesh'].map(area => (
               <span key={area} className="bg-white text-brand-navy px-4 py-2 rounded-full font-medium border border-gray-200 shadow-sm">
                 📍 {area}
               </span>
